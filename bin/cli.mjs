@@ -3,6 +3,8 @@ import { readFile } from 'node:fs/promises';
 import { extract } from '../src/extract.mjs';
 import { audit, makeResolver } from '../src/check.mjs';
 
+const CONFIRM_SERVERS = ['1.1.1.1', '8.8.8.8'];
+
 const HELP = `emails-help-audit: check the mail servers in a provider list
 
 Usage
@@ -11,9 +13,11 @@ Usage
 Options
   --connect          also test TCP/TLS on each host and port (slower)
   --resolver <ip>    DNS server to ask (repeatable), default: the system's
+  --no-confirm       do not re-ask 1.1.1.1 and 8.8.8.8 before calling a host dead
+  --all              list every finding instead of the first five per group
   --json             print findings as JSON
   --fail-on <kinds>  comma list that makes the exit code 1
-                     (default: dead-host,port-security,empty-host)
+                     (default: dead-host,port-security)
   --concurrency <n>  parallel lookups (default 16)
   -h, --help         show this help
 
@@ -30,12 +34,14 @@ Finding kinds
 `;
 
 function parse(argv) {
-  const o = { file: null, connect: false, resolvers: [], json: false, failOn: 'dead-host,port-security,empty-host', concurrency: 16 };
+  const o = { file: null, connect: false, resolvers: [], json: false, failOn: 'dead-host,port-security', confirm: true, all: false, concurrency: 16 };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '-h' || a === '--help') o.help = true;
     else if (a === '--connect') o.connect = true;
     else if (a === '--json') o.json = true;
+    else if (a === '--no-confirm') o.confirm = false;
+    else if (a === '--all') o.all = true;
     else if (a === '--resolver') o.resolvers.push(argv[++i]);
     else if (a === '--fail-on') o.failOn = argv[++i];
     else if (a === '--concurrency') o.concurrency = Number(argv[++i]) || 16;
@@ -59,6 +65,7 @@ async function main() {
   }
   const result = await audit(entries, {
     resolver: makeResolver(o.resolvers),
+    confirmers: o.confirm ? CONFIRM_SERVERS.map((ip) => makeResolver([ip])) : [],
     connect: o.connect,
     concurrency: o.concurrency,
   });
@@ -67,9 +74,19 @@ async function main() {
     console.log(JSON.stringify(result.findings.map((f) => ({ kind: f.kind, path: f.entry.path, host: f.entry.host, port: f.entry.port, message: f.message })), null, 2));
   } else {
     const counts = {};
+    const groups = new Map();
     for (const f of result.findings) {
       counts[f.kind] = (counts[f.kind] || 0) + 1;
-      console.log(`${f.kind.padEnd(16)} ${f.entry.path}\n${' '.repeat(17)}${f.message}`);
+      // Same kind and same wording (ignoring which host) is one group.
+      const key = f.kind + '|' + f.message.split(': ').slice(f.message.includes(': ') && f.kind.endsWith('host') ? 1 : 0).join(': ');
+      if (!groups.has(key)) groups.set(key, { kind: f.kind, message: f.message, items: [] });
+      groups.get(key).items.push(f);
+    }
+    for (const g of groups.values()) {
+      const shown = o.all ? g.items : g.items.slice(0, 5);
+      console.log(`${g.kind}: ${g.items.length}x  ${g.items.length > 1 ? (g.items[0].entry.host ? g.items[0].message.replace(g.items[0].entry.host, '<host>') : g.message) : g.message}`);
+      for (const f of shown) console.log(`    ${f.entry.path}`);
+      if (g.items.length > shown.length) console.log(`    ... and ${g.items.length - shown.length} more (use --all)`);
     }
     console.log(`\n${result.entries} entries, ${result.hosts} hostnames checked.`);
     console.log(Object.keys(counts).length ? Object.entries(counts).map(([k, v]) => `${v} ${k}`).join(', ') : 'No findings.');
