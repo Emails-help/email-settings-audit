@@ -81,3 +81,19 @@ test('--connect: unreachable is reported but a good probe is not', async () => {
   const good = await audit(entries, { resolver: fake({ live: ['imap.good.example'] }), connect: true, probe: async () => ({ status: 'ok' }) });
   assert.equal(good.findings.length, 0);
 });
+
+test('templates and IP addresses are not hostnames to flag', () => {
+  const e = extract({ a: { imap_host: 'mail.%EMAILDOMAIN%', smtp_host: '127.0.0.1' } });
+  assert.equal(e.length, 2);
+  assert.ok(e.every((x) => x.host === null && x.template));
+  assert.deepEqual(staticFindings(e).filter((f) => f.kind === 'invalid-host'), []);
+});
+
+test('a name is dead only when a second resolver agrees', async () => {
+  const lying = fake({ dead: ['a.example'] });
+  const truthful = fake({ live: ['a.example'] });
+  const agree = fake({ dead: ['a.example'] });
+  assert.equal((await lookupHost('a.example', lying, [truthful])).status, 'unverified');
+  assert.equal((await lookupHost('a.example', lying, [agree, agree])).status, 'dead');
+  assert.equal((await lookupHost('a.example', lying, [fake()])).status, 'unverified');
+});
