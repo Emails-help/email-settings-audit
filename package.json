@@ -1,0 +1,15 @@
+{
+  "name": "emails-help-audit",
+  "version": "0.1.0",
+  "description": "Check the mail servers in a provider list: dead hostnames, port and encryption mismatches, blank hosts. Zero dependencies.",
+  "type": "module",
+  "bin": { "emails-help-audit": "bin/cli.mjs" },
+  "files": ["bin", "src", "README.md", "LICENSE"],
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "engines": { "node": ">=18" },
+  "keywords": ["email", "imap", "smtp", "autoconfig", "dns", "lint"],
+  "author": "Emails.help <contact@emails.help>",
+  "license": "MIT",
+  "homepage": "https://emails.help",
+  "repository": { "type": "git", "url": "git+https://github.com/Emails-help/email-settings-audit.git" }
+}
