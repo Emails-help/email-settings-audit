@@ -34,11 +34,14 @@ like `SSL / TLS`, `STARTTLS` and `none` are recognised.
 
 ## A failed lookup is not always a dead host
 
-Only a DNS answer that says the name does not exist counts as **dead**.
+Only a DNS answer that says the name does not exist counts as **dead**, and
+only when 1.1.1.1 and 8.8.8.8 agree. A local or ISP resolver can return a false
+"does not exist"; in that case the host is reported as **unverified**.
 Timeouts, server failures and refused connections are reported as
 **unverified** or **unreachable**, which prove nothing about the provider:
 many providers refuse connections from outside their own country or network.
-Check those by hand before you report anything.
+Check those by hand before you report anything. Template values such as
+`%EMAILDOMAIN%` and IP addresses such as `127.0.0.1` are skipped.
 
 ## Options
 
@@ -46,8 +49,10 @@ Check those by hand before you report anything.
 | --- | --- |
 | `--connect` | also test TCP/TLS on each host and port |
 | `--resolver <ip>` | DNS server to ask (repeatable) |
+| `--no-confirm` | skip re-asking 1.1.1.1 and 8.8.8.8 before calling a host dead |
+| `--all` | list every finding (default: first five per group) |
 | `--json` | print findings as JSON |
-| `--fail-on <kinds>` | kinds that make the exit code 1 (default `dead-host,port-security,empty-host`) |
+| `--fail-on <kinds>` | kinds that make the exit code 1 (default `dead-host,port-security`) |
 | `--concurrency <n>` | parallel lookups (default 16) |
 
 ## In CI
