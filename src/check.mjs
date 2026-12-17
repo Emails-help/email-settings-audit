@@ -18,7 +18,20 @@ export function makeResolver(servers) {
 }
 
 /** Look up one host. `resolver` only needs resolve4/resolve6/resolveCname. */
-export async function lookupHost(host, resolver) {
+export async function lookupHost(host, resolver, confirmers = []) {
+  const first = await lookupOnce(host, resolver);
+  if (first.status !== DEAD || !confirmers.length) return first;
+  // A resolver can lie (ISP filtering, broken local DNS). Call a name dead only
+  // when every other resolver agrees it does not exist.
+  for (const c of confirmers) {
+    const again = await lookupOnce(host, c);
+    if (again.status === OK) return { status: UNVERIFIED, detail: 'resolvers disagree: the system resolver says ' + first.detail + ' but another resolves it' };
+    if (again.status !== DEAD) return { status: UNVERIFIED, detail: 'could not confirm ' + first.detail + ' with a second resolver' };
+  }
+  return first;
+}
+
+async function lookupOnce(host, resolver) {
   const attempts = [
     ['A', () => resolver.resolve4(host)],
     ['AAAA', () => resolver.resolve6(host)],
@@ -72,7 +85,7 @@ export function staticFindings(entries) {
     if (!byOwner.has(e.path.replace(/[^.]+$/, ''))) byOwner.set(e.path.replace(/[^.]+$/, ''), []);
     byOwner.get(e.path.replace(/[^.]+$/, '')).push(e);
 
-    if (e.host === null && e.raw.trim() !== '') {
+    if (e.host === null && e.raw.trim() !== '' && !e.template) {
       out.push({ kind: 'invalid-host', entry: e, message: `"${e.raw}" is not a hostname` });
     }
     const p = e.port;
@@ -116,10 +129,10 @@ export async function pool(items, limit, fn) {
   return results;
 }
 
-export async function audit(entries, { resolver, connect = false, concurrency = 16, probe = probePort } = {}) {
+export async function audit(entries, { resolver, confirmers = [], connect = false, concurrency = 16, probe = probePort } = {}) {
   const hosts = [...new Set(entries.map((e) => e.host).filter(Boolean))];
   const lookups = new Map();
-  await pool(hosts, concurrency, async (h) => lookups.set(h, await lookupHost(h, resolver)));
+  await pool(hosts, concurrency, async (h) => lookups.set(h, await lookupHost(h, resolver, confirmers)));
 
   const findings = staticFindings(entries);
   for (const e of entries) {

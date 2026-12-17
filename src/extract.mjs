@@ -30,6 +30,16 @@ function sibling(obj, fam, suffixes) {
   return undefined;
 }
 
+const PLACEHOLDER = /%[A-Z_]+%|\{\{|\$\{/;
+const IP_LITERAL = /^(?:\d{1,3}\.){3}\d{1,3}$|^[0-9a-f:]+:[0-9a-f:]*$/i;
+
+/** Values that are templates or IP addresses: nothing to look up, not an error. */
+export function isNotLookupable(value) {
+  if (typeof value !== 'string') return false;
+  const v = value.trim().replace(/:\d+$/, '');
+  return PLACEHOLDER.test(value) || IP_LITERAL.test(v) || v.toLowerCase() === 'localhost';
+}
+
 export function normalizeHost(value) {
   if (typeof value !== 'string') return null;
   let v = value.trim().toLowerCase().replace(/^[a-z]+:\/\//, '').replace(/\/.*$/, '');
@@ -67,7 +77,8 @@ export function extract(json) {
           owner: String(path.filter((p) => typeof p === 'string').slice(-1)[0] ?? ''),
           protocol: fam,
           raw: value,
-          host: value.trim() === '' ? '' : normalizeHost(value),
+          host: value.trim() === '' ? '' : isNotLookupable(value) ? null : normalizeHost(value),
+          template: isNotLookupable(value),
           port: port === undefined || port === '' ? null : Number(port),
           security: securityKind(security),
         });
