@@ -9,8 +9,6 @@ export const DEAD = 'dead';
 export const OK = 'ok';
 export const UNVERIFIED = 'unverified';
 
-const NOT_THERE = new Set(['ENOTFOUND', 'ENODATA']);
-
 export function makeResolver(servers) {
   const r = new Resolver({ timeout: 4000, tries: 2 });
   if (servers && servers.length) r.setServers(servers);
@@ -46,9 +44,9 @@ async function lookupOnce(host, resolver) {
       errors.push(err && err.code ? err.code : String(err));
     }
   }
-  // Everything answered "no such name / no data": the name is dead.
-  if (errors.length === attempts.length && errors.every((c) => NOT_THERE.has(c))) {
-    return { status: DEAD, detail: errors.includes('ENOTFOUND') ? 'NXDOMAIN' : 'no address records' };
+  // ENODATA means the name can exist without this record type.
+  if (errors.length === attempts.length && errors.every((code) => code === 'ENOTFOUND')) {
+    return { status: DEAD, detail: 'NXDOMAIN' };
   }
   return { status: UNVERIFIED, detail: [...new Set(errors)].join(',') || 'no answer' };
 }
