@@ -69,8 +69,11 @@ export function extract(json) {
     for (const [key, value] of Object.entries(node)) {
       const fam = family(key);
       if (fam && typeof value === 'string') {
-        const port = sibling(node, fam, ['port']);
-        const security = sibling(node, fam, ['security', 'socket_type', 'sockettype', 'encryption']);
+        const prefix = (HOST_KEY.exec(key)[1] || 'host').toLowerCase();
+        const read = suffixes => sibling(node, prefix, suffixes) ?? (prefix !== fam ? sibling(node, fam, suffixes) : undefined);
+        const port = read(['port']);
+        const security = read(['security', 'socket_type', 'sockettype', 'encryption']);
+        const auth = read(['auth', 'authentication', 'auth_method']);
         entries.push({
           path: path.concat(key).join('.'),
           // Closest named ancestor: the provider/domain this belongs to.
@@ -81,6 +84,7 @@ export function extract(json) {
           template: isNotLookupable(value),
           port: port === undefined || port === '' ? null : Number(port),
           security: securityKind(security),
+          legacyGmailAuth: typeof auth === 'string' && /^less[ _-]+secure[ _-]+apps?$/i.test(auth.trim()),
         });
       } else if (value && typeof value === 'object') {
         walk(value, path.concat(key));
