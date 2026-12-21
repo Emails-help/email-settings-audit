@@ -9,11 +9,11 @@ import { lookupHost } from '../src/check.mjs';
 
 const script = fileURLToPath(new URL('../action/index.mjs', import.meta.url));
 const valid = { smtp_host: 'smtp.example.com', smtp_port: 465, smtp_security: 'SSL/TLS' };
-function run(t, data, options = {}) {
+function run(t, data, options = {}, filename = 'providers.json') {
   const dir = mkdtempSync(join(tmpdir(), 'email-action-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const env = { GITHUB_WORKSPACE: dir, GITHUB_OUTPUT: join(dir, 'out'), GITHUB_STEP_SUMMARY: join(dir, 'summary'), ...options };
-  writeFileSync(join(dir, 'providers.json'), typeof data === 'string' ? data : JSON.stringify(data));
+  writeFileSync(join(dir, filename), typeof data === 'string' ? data : JSON.stringify(data));
   writeFileSync(join(dir, 'second file.json'), JSON.stringify(valid));
   if (process.platform !== 'win32') symlinkSync(script, join(dir, 'other.json'));
   const child = spawnSync(process.execPath, [script], { cwd: dir, env, encoding: 'utf8', timeout: 5000 });
@@ -49,7 +49,7 @@ test('untrusted strings cannot emit workflow commands or leak raw values', t => 
   const r = run(t, { ['x\n::error::bad%0A']: { host: 'SECRET VALUE' } });
   assert.equal(r.status, 0);
   assert.doesNotMatch(r.log + r.summary(), /SECRET|\n::error::bad/);
-  assert.match(r.log, /%0A%3A%3Aerror%3A%3Abad%250A/);
+  assert.match(r.log, /%0A::error::bad%250A/);
 });
 
 test('malformed or unsuitable input fails without disclosing JSON', t => {
@@ -90,4 +90,16 @@ test('pop and outgoing aliases retain the corresponding siblings', t => {
     outgoing_host: 'smtp.example.com', outgoing_port: 465, outgoing_security: 'none' });
   assert.equal(r.status, 1);
   assert.match(r.output(), /failures=2/);
+});
+
+test('annotation messages preserve colons and commas while properties escape them', t => {
+  const r = run(t, { 'a:b,c': { ...valid, smtp_security: 'STARTTLS' } }, { INPUT_FILES: 'a,b.json' }, 'a,b.json');
+  assert.equal(r.status, 1);
+  assert.match(r.log, /::error file=a%2Cb\.json,title=port-security::a:b,c\.smtp_host/);
+});
+
+test('missing files preserve punctuation in the error message', t => {
+  const r = run(t, valid, { INPUT_FILES: 'missing.json' });
+  assert.equal(r.status, 2);
+  assert.match(r.log, /^::error::Input 1: expected a readable provider JSON file/m);
 });

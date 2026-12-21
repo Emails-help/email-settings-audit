@@ -1,0 +1,55 @@
+name: Action smoke tests
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Create fixtures
+        run: |
+          printf '%s\n' '{"smtp_host":"smtp.example.com","smtp_port":465,"smtp_security":"SSL/TLS"}' > smoke-clean.json
+          printf '%s\n' '{"smtp_host":"smtp.example.com","smtp_port":465,"smtp_security":"STARTTLS"}' > smoke-bad.json
+      - name: Clean file passes
+        uses: ./
+        id: clean
+        with:
+          files: smoke-clean.json
+      - name: Invalid encryption fails
+        uses: ./
+        id: bad
+        continue-on-error: true
+        with:
+          files: smoke-bad.json
+      - name: Missing file fails
+        uses: ./
+        id: missing
+        continue-on-error: true
+        with:
+          files: smoke-missing.json
+      - name: Verify outcomes and exit codes
+        env:
+          CLEAN_OUTCOME: ${{ steps.clean.outcome }}
+          CLEAN_FINDINGS: ${{ steps.clean.outputs.findings }}
+          BAD_OUTCOME: ${{ steps.bad.outcome }}
+          BAD_FAILURES: ${{ steps.bad.outputs.failures }}
+          MISSING_OUTCOME: ${{ steps.missing.outcome }}
+        shell: bash
+        run: |
+          test "$CLEAN_OUTCOME" = success
+          test "$CLEAN_FINDINGS" = 0
+          test "$BAD_OUTCOME" = failure
+          test "$BAD_FAILURES" = 1
+          test "$MISSING_OUTCOME" = failure
+          check_exit() {
+            local file=$1 expected=$2 code=0
+            INPUT_FILES="$file" node action/index.mjs || code=$?
+            test "$code" -eq "$expected"
+          }
+          check_exit smoke-clean.json 0
+          check_exit smoke-bad.json 1
+          check_exit smoke-missing.json 2

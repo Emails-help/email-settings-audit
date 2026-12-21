@@ -15,8 +15,8 @@ const labels = new Map([
   ['unverified-host', 'DNS inconclusive. Check the hostname manually.'],
 ]);
 const abort = message => { throw new Error(message); };
-const escape = s => s.replaceAll('%', '%25').replaceAll('\r', '%0D').replaceAll('\n', '%0A')
-  .replaceAll(':', '%3A').replaceAll(',', '%2C');
+const escapeData = s => s.replaceAll('%', '%25').replaceAll('\r', '%0D').replaceAll('\n', '%0A');
+const escapeProperty = s => escapeData(s).replaceAll(':', '%3A').replaceAll(',', '%2C');
 
 async function load(root, name) {
   if (isAbsolute(name) || !/\.json$/i.test(name)) abort('Expected a relative JSON path.');
@@ -67,9 +67,9 @@ async function main() {
       failures += Number(blocking);
       counts.set(key, (counts.get(key) || 0) + 1);
       if (++findings <= 50) {
-        const location = escape(entry.path.slice(0, 180));
-        console.log('::' + (blocking ? 'error' : 'warning') + ' file=' + escape(file) +
-          ',title=' + key + '::' + location + ' — ' + labels.get(key));
+        const location = escapeData(entry.path.slice(0, 180));
+        console.log('::' + (blocking ? 'error' : 'warning') + ' file=' + escapeProperty(file) +
+          ',title=' + escapeProperty(key) + '::' + location + ' — ' + labels.get(key));
       }
     }
   }
@@ -86,6 +86,6 @@ async function main() {
 
 main().catch(error => {
   const safe = /^(Unknown fail-on|dns must|Specify 1|Input \d+:)/.test(error.message);
-  console.log('::error::' + (safe ? escape(error.message) : 'Unable to complete the audit.'));
+  console.log('::error::' + (safe ? escapeData(error.message) : 'Unable to complete the audit.'));
   process.exitCode = 2;
 });
