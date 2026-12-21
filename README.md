@@ -61,8 +61,8 @@ Run this check on pull requests that change JSON email settings. It needs no npm
 API key or write permissions. The Action uses Node 24 on the runner. It runs offline
 by default and never connects to a mail server.
 
-For a local copy at the repository root, save this as
-`.github/workflows/email-settings.yml` and adjust the file path:
+In the consumer repository, save this as `.github/workflows/email-settings.yml`
+and adjust the provider file path:
 
 ```yaml
 name: Check email settings
@@ -73,19 +73,18 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: ./
+      - uses: Emails-help/email-settings-audit@v1
         id: audit
         with:
           files: src/providers.json
           dns: 'false'
 ```
 
-To use the Action from another repository, replace `./` with
-`Emails-help/email-settings-audit@COMMIT_SHA` using a reviewed full commit SHA
-that contains `action.yml`. The checkout step should check out the consumer repository.
+For an immutable reference, replace `v1` with a reviewed full commit SHA that
+contains `action.yml`. The checkout step checks out the consumer repository.
 For example, this JSON produces one blocking finding at `example.smtp_host`:
 
 ```json
