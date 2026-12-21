@@ -1,0 +1,27 @@
+name: Email Settings Audit
+author: Emails.help
+description: Check JSON email provider settings for TLS conflicts, invalid hosts and optional DNS failures.
+branding:
+  icon: mail
+  color: blue
+inputs:
+  files:
+    description: One workspace-relative JSON file path per line. No glob expansion.
+    required: false
+    default: providers.json
+  dns:
+    description: Send hostnames to Cloudflare and Google Public DNS to check for NXDOMAIN.
+    default: 'false'
+  fail-on:
+    description: Comma-separated finding kinds or none for advisory mode.
+    default: dead-host,port-security,no-encryption,invalid-port,retired-auth
+outputs:
+  entries:
+    description: Number of host entries found.
+  findings:
+    description: Total findings, including warnings.
+  failures:
+    description: Findings selected by fail-on.
+runs:
+  using: node24
+  main: action/index.mjs

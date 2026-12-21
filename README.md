@@ -55,7 +55,69 @@ Check those by hand before you report anything. Template values such as
 | `--fail-on <kinds>` | kinds that make the exit code 1 (default `dead-host,port-security`) |
 | `--concurrency <n>` | parallel lookups (default 16) |
 
-## In CI
+## GitHub Action
+
+Run this check on pull requests that change JSON email settings. It needs no npm install,
+API key or write permissions. The Action uses Node 24 on the runner. It runs offline
+by default and never connects to a mail server.
+
+In the consumer repository, save this as `.github/workflows/email-settings.yml`
+and adjust the provider file path:
+
+```yaml
+name: Check email settings
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: Emails-help/email-settings-audit@v1
+        id: audit
+        with:
+          files: src/providers.json
+          dns: 'false'
+```
+
+For an immutable reference, replace `v1` with a reviewed full commit SHA that
+contains `action.yml`. The checkout step checks out the consumer repository.
+For example, this JSON produces one blocking finding at `example.smtp_host`:
+
+```json
+{"example":{"smtp_host":"smtp.example.com","smtp_port":465,"smtp_security":"STARTTLS"}}
+```
+
+Use implicit TLS on 465. A matching port and encryption pair alone does not
+establish that the provider accepts the settings.
+
+| Input | Default | Behavior |
+| --- | --- | --- |
+| `files` | `providers.json` | Up to 50 explicit workspace-relative paths, one per line, 5 MiB each. No globs. |
+| `dns` | `false` | Set to `true` only for public data. This sends hostnames to 1.1.1.1 and, for negative answers, 8.8.8.8. Only matching NXDOMAIN results count as dead. |
+| `fail-on` | `dead-host,port-security,no-encryption,invalid-port,retired-auth` | Replace with a comma-separated list or `none` for warnings only. |
+
+Other selectable warnings are `invalid-host`, `empty-host`, `unverified-host` and
+`check-587`. The Action treats SSL/TLS wording on 587 as advisory because it can
+mean STARTTLS. The CLI keeps its existing 587 behavior. The `retired-auth` check
+matches an explicit “less secure apps” value (including hyphens or underscores)
+in an auth, authentication or auth_method field for smtp.gmail.com, imap.gmail.com
+or pop.gmail.com. Use the same protocol prefix as the host, e.g. `smtp_auth`.
+A password label alone cannot distinguish an app password. The Action does not
+scan prose, environment files or provider documentation.
+
+The job summary groups findings by type. Up to 50 annotations show the file
+and JSON key path. Keep secrets out of file names and keys. Step outputs
+`entries`, `findings` and `failures` are counts. Invalid input, unreadable files
+and files with no recognized host entries always fail, including advisory mode.
+Use a dedicated provider list because generic keys like `host` also match.
+For untrusted contributions use the `pull_request` event with read-only
+permissions, no secrets and DNS disabled.
+
+## CLI in CI
 
 ```yaml
 - run: npx emails-help-audit src/provider-settings.json
