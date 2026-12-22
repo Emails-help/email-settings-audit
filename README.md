@@ -12,7 +12,7 @@ SMTP settings and it reports:
 No dependencies. Node 18 or newer.
 
 ```bash
-npx emails-help-audit providers.json
+npx --yes --package=git+https://github.com/Emails-help/email-settings-audit.git#v1.0.0 emails-help-audit providers.json
 ```
 
 ```
@@ -120,7 +120,7 @@ permissions, no secrets and DNS disabled.
 ## CLI in CI
 
 ```yaml
-- run: npx emails-help-audit src/provider-settings.json
+- run: npx --yes --package=git+https://github.com/Emails-help/email-settings-audit.git#v1.0.0 emails-help-audit src/provider-settings.json
 ```
 
 The step fails only on the kinds in `--fail-on`, so an unreachable host does
