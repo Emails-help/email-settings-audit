@@ -12,7 +12,7 @@ SMTP settings and it reports:
 No dependencies. Node 18 or newer.
 
 ```bash
-npx --yes --package=git+https://github.com/Emails-help/email-settings-audit.git#v1.0.0 emails-help-audit providers.json
+npx --yes --package=git+https://github.com/Emails-help/email-settings-audit.git#v1.1.0 emails-help-audit providers.json
 ```
 
 ```
@@ -57,10 +57,10 @@ Check those by hand before you report anything. Template values such as
 
 ## Compare a preset file with the bundled dataset
 
-Compare mode is available from this checkout.
+Run comparison without installing the CLI globally:
 
 ```bash
-emails-help-audit providers.json --compare
+npx --yes --package=git+https://github.com/Emails-help/email-settings-audit.git#v1.1.0 emails-help-audit providers.json --compare
 emails-help-audit domains.json --compare --domain-keys
 emails-help-audit nodemailer-services.json --compare --protocol smtp --json
 ```
@@ -95,8 +95,8 @@ still work. Check the provider's own documentation before treating a
 difference as an error.
 
 The bundled reference is the 75-row snapshot from
-[Emails.help SDK v0.2.1](https://github.com/Emails-help/emails-help-js/blob/v0.2.1/data/providers.json),
-generated on 21 December 2026 and distributed under
+[Emails.help SDK v0.2.2](https://github.com/Emails-help/emails-help-js/blob/v0.2.2/data/providers.json),
+generated on 22 December 2026 (UTC) and distributed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The
 [Emails.help dataset](https://emails.help/email-settings-dataset) lists the
 provider sources. The CLI does not fetch new data while comparing.
@@ -166,7 +166,7 @@ permissions, no secrets and DNS disabled.
 ## CLI in CI
 
 ```yaml
-- run: npx --yes --package=git+https://github.com/Emails-help/email-settings-audit.git#v1.0.0 emails-help-audit src/provider-settings.json
+- run: npx --yes --package=git+https://github.com/Emails-help/email-settings-audit.git#v1.1.0 emails-help-audit src/provider-settings.json
 ```
 
 The step fails only on the kinds in `--fail-on`, so an unreachable host does

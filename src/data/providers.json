@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-21T23:29:51+00:00",
+  "generated_at": "2026-12-22T00:56:35+00:00",
   "source": "https://emails.help",
   "about": "Email server settings, each value taken from the provider's own documentation. A null with a note in \"undocumented\" means the provider does not state that value, not that it is unknown.",
   "licence": "CC BY 4.0",
@@ -90,7 +90,11 @@
           "host": "smtp.mail.att.net",
           "port": 465,
           "security": "ssl",
-          "security_documented": true
+          "security_documented": true,
+          "alternative": {
+            "port": 587,
+            "security": null
+          }
         }
       },
       "username": "Your full email address",
@@ -105,7 +109,7 @@
         "https://www.att.com/support/article/email-support/KM1240308/"
       ],
       "guide": "https://emails.help/att-mail/server-settings",
-      "verified": "2026-10-29"
+      "verified": "2026-12-21"
     },
     {
       "slug": "bell-mail",
@@ -464,7 +468,11 @@
           "host": "mail.eastlink.ca",
           "port": 465,
           "security": "ssl",
-          "security_documented": true
+          "security_documented": true,
+          "alternative": {
+            "port": 587,
+            "security": "starttls"
+          }
         }
       },
       "username": "Your full email address, including the domain.",
@@ -478,7 +486,7 @@
         "https://autoconfig.eastlink.ca/mail/config-v1.1.xml"
       ],
       "guide": "https://emails.help/eastlink/server-settings",
-      "verified": "2026-12-12"
+      "verified": "2026-12-21"
     },
     {
       "slug": "eclipso",
@@ -514,7 +522,11 @@
           "host": "mail.eclipso.de",
           "port": 465,
           "security": "ssl",
-          "security_documented": true
+          "security_documented": true,
+          "alternative": {
+            "port": 587,
+            "security": "starttls"
+          }
         }
       },
       "username": "Your full email address, including the domain.",
@@ -528,7 +540,7 @@
         "https://autoconfig.eclipso.de/mail/config-v1.1.xml"
       ],
       "guide": "https://emails.help/eclipso/server-settings",
-      "verified": "2026-12-12"
+      "verified": "2026-12-21"
     },
     {
       "slug": "email-it",
@@ -824,7 +836,11 @@
           "host": "mail.gandi.net",
           "port": 465,
           "security": "ssl",
-          "security_documented": true
+          "security_documented": true,
+          "alternative": {
+            "port": 587,
+            "security": "starttls"
+          }
         }
       },
       "username": "Your full mailbox email address",
@@ -1092,7 +1108,11 @@
           "host": "smtp.hostinger.com",
           "port": 465,
           "security": "ssl",
-          "security_documented": true
+          "security_documented": true,
+          "alternative": {
+            "port": 587,
+            "security": "starttls"
+          }
         }
       },
       "username": "Your full mailbox email address",
@@ -1511,7 +1531,11 @@
           "host": "smtp.mail.de",
           "port": 465,
           "security": "ssl",
-          "security_documented": true
+          "security_documented": true,
+          "alternative": {
+            "port": 587,
+            "security": "starttls"
+          }
         }
       },
       "username": "Your full email address, including the domain.",
@@ -1526,7 +1550,7 @@
         "https://mail.de/de/hilfe/nachrichten/externe_e-mail_clients/pop3-imap-smtp_einstellungen"
       ],
       "guide": "https://emails.help/mail-de/server-settings",
-      "verified": "2026-12-12"
+      "verified": "2026-12-21"
     },
     {
       "slug": "mail-ee",
@@ -1601,7 +1625,11 @@
           "host": "smtp.mail.ru",
           "port": 465,
           "security": "ssl",
-          "security_documented": true
+          "security_documented": true,
+          "alternative": {
+            "port": 587,
+            "security": "starttls"
+          }
         }
       },
       "username": "Your full email address, including the domain.",
@@ -1616,7 +1644,7 @@
         "https://help.mail.ru/mail/login/mailer/#setup/"
       ],
       "guide": "https://emails.help/mail-ru/server-settings",
-      "verified": "2026-12-12"
+      "verified": "2026-12-21"
     },
     {
       "slug": "mailbox-org",
@@ -1645,7 +1673,11 @@
           "host": "smtp.mailbox.org",
           "port": 465,
           "security": "ssl",
-          "security_documented": true
+          "security_documented": true,
+          "alternative": {
+            "port": 587,
+            "security": "starttls"
+          }
         }
       },
       "username": "Your full email address, including the domain.",
@@ -2115,7 +2147,11 @@
           "host": "smtp.purelymail.com",
           "port": 465,
           "security": "ssl",
-          "security_documented": true
+          "security_documented": true,
+          "alternative": {
+            "port": 587,
+            "security": "starttls"
+          }
         }
       },
       "username": "Your full email address, including the domain.",
@@ -2691,7 +2727,11 @@
           "host": "mailout.telia.com",
           "port": 465,
           "security": "ssl",
-          "security_documented": true
+          "security_documented": true,
+          "alternative": {
+            "port": 587,
+            "security": "starttls"
+          }
         }
       },
       "username": "Your full email address, including the domain.",
@@ -3013,7 +3053,11 @@
           "host": "smtp.vivaldi.net",
           "port": 465,
           "security": "ssl",
-          "security_documented": true
+          "security_documented": true,
+          "alternative": {
+            "port": 587,
+            "security": "starttls"
+          }
         }
       },
       "username": "For the manual profile use the part before @vivaldi.net.",
@@ -3028,7 +3072,7 @@
         "https://help.vivaldi.com/services/webmail/setting-up-vivaldi-mail-in-a-mail-client/"
       ],
       "guide": "https://emails.help/vivaldi-mail/server-settings",
-      "verified": "2026-12-12"
+      "verified": "2026-12-21"
     },
     {
       "slug": "web-de",
