@@ -55,6 +55,52 @@ Check those by hand before you report anything. Template values such as
 | `--fail-on <kinds>` | kinds that make the exit code 1 (default `dead-host,port-security`) |
 | `--concurrency <n>` | parallel lookups (default 16) |
 
+## Compare a preset file with the bundled dataset
+
+Compare mode is available from this checkout.
+
+```bash
+emails-help-audit providers.json --compare
+emails-help-audit domains.json --compare --domain-keys
+emails-help-audit nodemailer-services.json --compare --protocol smtp --json
+```
+
+Comparison is offline and opt-in. Every difference is advisory and exits 0,
+including when `--fail-on` is set. The usual DNS and TLS checks run only outside
+compare mode. The GitHub Action does not use compare mode.
+
+Match by an exact domain in a row's `domain` or `domains`. Arrays and a
+`providers` envelope are supported. For a map whose keys represent domains,
+pass `--domain-keys`. This also follows aliases within the same map, keeping
+the alias domain as the identity. Missing targets and cycles are skipped.
+Defaulting to explicit domains prevents a service label
+that looks like a domain from being used as identity. Provider names, display
+aliases, MX patterns and server hostnames do not establish identity. Domains
+with multiple dataset matches are skipped. For host fields without an explicit
+protocol, use `--protocol imap`, `--protocol pop3` or `--protocol smtp` when the
+file is known to describe a single protocol.
+
+Use flat fields such as `imap_host`, `pop3_port` and `smtp_security`, nested
+protocol objects, or explicit `protocol` and `host` fields. `secure: true`
+means implicit TLS. `secure: false` alone does not distinguish STARTTLS
+from an unencrypted connection. Placeholder hosts, undocumented values and
+services without client access are skipped. Documented alternatives are
+compared as host, port and encryption combinations.
+
+The report lists domains matched, endpoints compared, skipped aliases, and
+encryption labels on compared endpoints that the CLI could not interpret.
+Differences include both values, provider source links and verification date.
+When nothing was compared, the report shows a notice with the relevant flags. A legacy hostname or another valid port may
+still work. Check the provider's own documentation before treating a
+difference as an error.
+
+The bundled reference is the 75-row snapshot from
+[Emails.help SDK v0.2.1](https://github.com/Emails-help/emails-help-js/blob/v0.2.1/data/providers.json),
+generated on 21 December 2026 and distributed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The
+[Emails.help dataset](https://emails.help/email-settings-dataset) lists the
+provider sources. The CLI does not fetch new data while comparing.
+
 ## GitHub Action
 
 Run this check on pull requests that change JSON email settings. It needs no npm install,

@@ -2,6 +2,7 @@
 import { readFile } from 'node:fs/promises';
 import { extract } from '../src/extract.mjs';
 import { audit, makeResolver } from '../src/check.mjs';
+import { compare } from '../src/compare.mjs';
 
 const CONFIRM_SERVERS = ['1.1.1.1', '8.8.8.8'];
 
@@ -11,6 +12,9 @@ Usage
   emails-help-audit <providers.json> [options]
 
 Options
+  --compare          compare by exact domain against the bundled dataset (offline)
+  --domain-keys      compare only: treat map keys as domains
+  --protocol <name>  compare only: default for untyped host/port fields (imap, pop3, smtp)
   --connect          also test TCP/TLS on each host and port (slower)
   --resolver <ip>    DNS server to ask (repeatable), default: the system's
   --no-confirm       do not re-ask 1.1.1.1 and 8.8.8.8 before calling a host dead
@@ -38,6 +42,12 @@ function parse(argv) {
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '-h' || a === '--help') o.help = true;
+    else if (a === '--compare') o.compare = true;
+    else if (a === '--domain-keys') o.domainKeys = true;
+    else if (a === '--protocol') {
+      o.protocol = argv[++i];
+      if (!['imap', 'pop3', 'smtp'].includes(o.protocol)) throw new Error('Expected imap, pop3 or smtp after --protocol.');
+    }
     else if (a === '--connect') o.connect = true;
     else if (a === '--json') o.json = true;
     else if (a === '--no-confirm') o.confirm = false;
@@ -48,6 +58,7 @@ function parse(argv) {
     else if (a.startsWith('-')) throw new Error('Unknown option: ' + a);
     else o.file = a;
   }
+  if ((o.protocol || o.domainKeys) && !o.compare) throw new Error('--protocol and --domain-keys require --compare.');
   return o;
 }
 
@@ -58,6 +69,25 @@ async function main() {
     process.exit(o.help ? 0 : 2);
   }
   const json = JSON.parse(await readFile(o.file, 'utf8'));
+  if (o.compare) {
+    const dataset = JSON.parse(await readFile(new URL('../src/data/providers.json', import.meta.url), 'utf8'));
+    const report = compare(json, dataset, { defaultProtocol: o.protocol, domainKeys: o.domainKeys });
+    if (o.json) {
+      console.log(JSON.stringify(report, null, 2));
+    } else {
+      for (const row of report.differences) {
+        console.log(row.domain + ' ' + row.field + ' different: ' + row.theirs + ' (preset), ' + row.ours + ' (dataset)');
+        console.log('    Verified: ' + (row.verified ?? 'not recorded') + ' · Sources: ' + row.sources.join(', '));
+      }
+      console.log(report.matchedDomains + ' domains matched, ' + report.comparedEndpoints + ' endpoints compared, ' +
+        report.differences.length + ' differences.');
+      console.log(report.unrecognizedEncryption + ' unrecognized encryption values, ' +
+        report.aliasesSkipped + ' skipped aliases.');
+      if (report.notice) console.log(report.notice);
+      else if (report.differences.length) console.log('A difference is a review lead.');
+    }
+    return;
+  }
   const entries = extract(json);
   if (!entries.length) {
     console.error('No mail host entries found in ' + o.file);

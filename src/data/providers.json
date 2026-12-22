@@ -1,0 +1,3292 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-21T23:29:51+00:00",
+  "source": "https://emails.help",
+  "about": "Email server settings, each value taken from the provider's own documentation. A null with a note in \"undocumented\" means the provider does not state that value, not that it is unknown.",
+  "licence": "CC BY 4.0",
+  "dates": {
+    "generated_at": "When this file was built. Not a verification date.",
+    "verified": "Per provider: the day its settings were last checked against the provider's own pages (settings_verified_at)."
+  },
+  "count": 75,
+  "providers": [
+    {
+      "slug": "aol",
+      "name": "AOL Mail",
+      "domains": [
+        "aol.com"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.aol.com",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop.aol.com",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.aol.com",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address",
+      "authentication": "An app password from your AOL Account Security page — unless your app signs in through AOL’s own sign-in page.",
+      "notes": [
+        "IMAP keeps the app and mail.aol.com in sync; POP only downloads the Inbox."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://help.aol.com/articles/how-do-i-use-other-email-applications-to-send-and-receive-my-aol-mail"
+      ],
+      "guide": "https://emails.help/aol-mail/server-settings",
+      "verified": "2026-10-23"
+    },
+    {
+      "slug": "att",
+      "name": "AT&T Mail",
+      "domains": [
+        "att.net",
+        "sbcglobal.net",
+        "bellsouth.net",
+        "pacbell.net",
+        "prodigy.net",
+        "ameritech.net",
+        "currently.com",
+        "flash.net",
+        "nvbell.net",
+        "snet.net",
+        "swbell.net",
+        "wans.net"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.mail.att.net",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "inbound.att.net",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.mail.att.net",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address",
+      "authentication": "A secure mail key (16 characters, created in your AT&T profile) — unless your app signs in with OAuth, where your AT&T password works.",
+      "notes": [
+        "AT&T also lists port 587 for the IMAP outgoing server.",
+        "With POP3, the outgoing server is outbound.att.net on port 465 with SSL."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://www.att.com/support/article/email-support/KM1010523/",
+        "https://www.att.com/support/article/email-support/KM1240308/"
+      ],
+      "guide": "https://emails.help/att-mail/server-settings",
+      "verified": "2026-10-29"
+    },
+    {
+      "slug": "bell-mail",
+      "name": "Bell Mail",
+      "domains": [
+        "bell.net",
+        "sympatico.ca"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.bell.net",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pophm.sympatico.ca",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtphm.sympatico.ca",
+          "port": 587,
+          "security": "starttls",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address, including the domain.",
+      "authentication": "Use your Bell email password. Enable outgoing authentication.",
+      "notes": [
+        "Seeing sympatico.ca on the outgoing side of a bell.net account is expected. Keep your own address in the sign-in field even when the server ends in a different domain.",
+        "Check the spelling of smtphm.sympatico.ca, including the hm. Set port 587 with STARTTLS and turn on authentication. Bell’s automatic configuration specifies the full address for both directions."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://support.bell.ca/internet/email/how-to-use-bell-mail",
+        "https://autoconfig.bell.net/mail/config-v1.1.xml",
+        "https://autoconfig.sympatico.ca/mail/config-v1.1.xml"
+      ],
+      "guide": "https://emails.help/bell-mail/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "bluewin",
+      "name": "Bluewin Mail",
+      "domains": [
+        "bluewin.ch",
+        "bluemail.ch"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imaps.bluewin.ch",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop3s.bluewin.ch",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtpauths.bluewin.ch",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address, including the domain.",
+      "authentication": "Use the mailbox email password specified by Swisscom.",
+      "notes": [
+        "The incoming name is imaps.bluewin.ch and the outgoing name is smtpauths.bluewin.ch. Both contain an s immediately before the first dot. Check for a missing letter if automatic setup fails.",
+        "Swisscom identifies the email password for the mailbox and links to My Swisscom to change it. Check the complete email address in the username field before resetting a saved password."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://autoconfig.bluewin.ch/mail/config-v1.1.xml",
+        "https://www.swisscom.ch/en/residential/help/e-mail/setup.html"
+      ],
+      "guide": "https://emails.help/bluewin/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "bt-email",
+      "name": "BT Email",
+      "domains": [
+        "btinternet.com",
+        "btopenworld.com"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "mail.btinternet.com",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "mail.btinternet.com",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "mail.btinternet.com",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full mailbox email address",
+      "authentication": "Use your BT mailbox password. SMTP requires authentication.",
+      "notes": [
+        "Use SSL on port 465 for outgoing mail. Do not select STARTTLS for this pairing.",
+        "Basic email is web-only. Check your service level before resetting credentials."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://www.bt.com/help/email/manage-email-account/manual-settings/what-are-the-settings-for-outgoing-and-incoming-bt-email-servers",
+        "https://www.bt.com/help/email/bt-email-products"
+      ],
+      "guide": "https://emails.help/bt-email/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "centurylink",
+      "name": "CenturyLink Email",
+      "domains": [
+        "centurylink.net",
+        "centurytel.net",
+        "clds.net",
+        "coastalnow.net",
+        "cochill.net",
+        "cswnet.com",
+        "elpasotel.net",
+        "embarqmail.com",
+        "emadisonriver.com",
+        "emadisonriver.net",
+        "gallatinriver.net",
+        "grics.net",
+        "gulftel.com",
+        "madisonriver.biz",
+        "mebtel.net",
+        "qwest.net"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "mail.centurylink.net",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop.centurylink.net",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.centurylink.net",
+          "port": 587,
+          "security": "starttls",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address",
+      "authentication": "Use your regular CenturyLink email password.",
+      "notes": [
+        "CenturyLink moved all email to a new service in October 2022 — apps set up before then may need these updated settings.",
+        "qwestoffice.net uses different servers (pop.qwestoffice.net and smtp.qwestoffice.net)."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://www.centurylink.com/home/help/internet/email/how-to-set-up-your-email-server-settings-to-go-through-pop-and-smtp.html",
+        "https://www.centurylink.com/home/help/internet/email/setup-email-edit-settings-in-windows-10-mail.html"
+      ],
+      "guide": "https://emails.help/centurylink/server-settings",
+      "verified": "2026-10-29"
+    },
+    {
+      "slug": "cox",
+      "name": "Cox Email (Yahoo)",
+      "domains": [
+        "cox.net"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.mail.yahoo.com",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop.mail.yahoo.com",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.mail.yahoo.com",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true,
+          "alternative": {
+            "port": 587,
+            "security": null
+          }
+        }
+      },
+      "username": "Your full cox.net email address",
+      "authentication": "A Yahoo app password — your regular password won’t work in email apps.",
+      "notes": [
+        "Cox moved all cox.net email to Yahoo Mail; Yahoo now handles cox.net email support."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://help.yahoo.com/kb/mail/SLN36637.html",
+        "https://www.cox.com/residential/support/coxnet-email-transitioning-to-yahoo.html"
+      ],
+      "guide": "https://emails.help/cox-email/server-settings",
+      "verified": "2026-10-29"
+    },
+    {
+      "slug": "dreamhost",
+      "name": "DreamHost Email",
+      "domains": [],
+      "mx_patterns": [
+        "dreamhost.com"
+      ],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.dreamhost.com",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop.dreamhost.com",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.dreamhost.com",
+          "port": 587,
+          "security": "starttls",
+          "security_documented": true
+        }
+      },
+      "username": "DreamHost describes the part before @ as the username. Some clients require the full address.",
+      "authentication": "Use the password set when you created this email address.",
+      "notes": [
+        "For outgoing mail select STARTTLS on port 587. If the client fills the username automatically, check whether it expects the whole address or only the part before the @ sign.",
+        "DreamHost explains that POP downloads the Inbox. Check Sent and your other folders in webmail before assuming the messages were lost. For a new multi-device setup, configure IMAP and confirm those folders appear."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://help.dreamhost.com/hc/en-us/articles/214918038-Email-client-configuration-overview"
+      ],
+      "guide": "https://emails.help/dreamhost/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "earthlink",
+      "name": "EarthLink",
+      "domains": [
+        "earthlink.net",
+        "mindspring.com",
+        "peoplepc.com"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.earthlink.net",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop.earthlink.net",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtpauth.earthlink.net",
+          "port": 587,
+          "security": "starttls",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address",
+      "authentication": "Use your full email address and password. Authentication is required.",
+      "notes": [
+        "For POP, other EarthLink domains use pop. plus the domain — for example pop.mindspring.com or pop.peoplepc.com.",
+        "If you use more than one device, put them all on IMAP; EarthLink warns that mixing POP and IMAP can stop messages saving."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://help.earthlink.net/portal/en/kb/articles/email-server-settings"
+      ],
+      "guide": "https://emails.help/earthlink/server-settings",
+      "verified": "2026-10-29"
+    },
+    {
+      "slug": "eastlink",
+      "name": "Eastlink Mail",
+      "domains": [
+        "eastlink.ca"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "mail.eastlink.ca",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "mail.eastlink.ca",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "mail.eastlink.ca",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address, including the domain.",
+      "authentication": "The provider profile specifies password authentication over an encrypted connection. Check your account security settings for any app-password requirement.",
+      "notes": [
+        "Enter mail.eastlink.ca in both server fields. A client that builds the outgoing name by replacing mail with smtp has changed the address Eastlink publishes.",
+        "Choose port 587 for STARTTLS. If the app is set to SSL/TLS from the start of the connection, use 465. Changing only the port leaves the two settings mismatched."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://autoconfig.eastlink.ca/mail/config-v1.1.xml"
+      ],
+      "guide": "https://emails.help/eastlink/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "eclipso",
+      "name": "eclipso Mail",
+      "domains": [
+        "eclipso.de",
+        "eclipso.at",
+        "eclipso.ch",
+        "eclipso.eu",
+        "eclipso.it",
+        "eclipso.es",
+        "eclipso.be",
+        "eclipso.dk"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "mail.eclipso.de",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "mail.eclipso.de",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "mail.eclipso.de",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address, including the domain.",
+      "authentication": "The provider profile specifies password authentication over an encrypted connection. Check your account security settings for any app-password requirement.",
+      "notes": [
+        "The provider lists mail.eclipso.de for several regional addresses. Keep the address ending you registered with, even if your mailbox has an .at or .ch suffix.",
+        "Yes. eclipso lists one name for both directions. Match 993 with SSL/TLS for IMAP and 465 with SSL/TLS for SMTP. If the app selects STARTTLS for sending, the matching outgoing port is 587."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://autoconfig.eclipso.de/mail/config-v1.1.xml"
+      ],
+      "guide": "https://emails.help/eclipso/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "email-it",
+      "name": "Email.it",
+      "domains": [
+        "email.it"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "in.email.it",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop.email.it",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "out.email.it",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true,
+          "alternative": {
+            "port": 587,
+            "security": "starttls"
+          }
+        }
+      },
+      "username": "Your full email address",
+      "authentication": null,
+      "notes": [
+        "Older guides list imapmail.email.it and popmail.email.it; those hostnames no longer exist."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://www.email.it/faq"
+      ],
+      "guide": null,
+      "verified": "2026-12-13"
+    },
+    {
+      "slug": "ewe-mail",
+      "name": "EWE Mail",
+      "domains": [
+        "ewe.net",
+        "ewetel.net",
+        "teleos-web.de"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.ewe.net",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop.ewe.net",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.ewe.net",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address, including the domain.",
+      "authentication": "The provider profile specifies password authentication over an encrypted connection. Check your account security settings for any app-password requirement.",
+      "notes": [
+        "For an ewetel.net or teleos-web.de account, enter your complete existing address in the username fields. The incoming and outgoing hostnames use ewe.net for all three domains.",
+        "Look at the account type on each device. The EWE profile offers pop.ewe.net for downloads and imap.ewe.net for folder synchronization. Back up local downloads before removing a POP account."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://autoconfig.ewe.net/mail/config-v1.1.xml"
+      ],
+      "guide": "https://emails.help/ewe-mail/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "fastmail",
+      "name": "Fastmail",
+      "domains": [
+        "fastmail.com"
+      ],
+      "mx_patterns": [
+        "messagingengine.com"
+      ],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.fastmail.com",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop.fastmail.com",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.fastmail.com",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true,
+          "alternative": {
+            "port": 587,
+            "security": "starttls"
+          }
+        }
+      },
+      "username": "Your full email address",
+      "authentication": "An app password — Fastmail doesn’t accept your regular password in email apps.",
+      "notes": [
+        "Don’t turn on Secure Password Authentication (SPA) — it isn’t needed with SSL/TLS and won’t work.",
+        "If your network blocks these ports, Fastmail offers proxy servers (imaps-proxy, pops-proxy, smtps-proxy.fastmail.com).",
+        "Basic plans include no IMAP, POP or SMTP access and cannot create app passwords; use Fastmail on the web or in the Fastmail app."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://fastmail.help/hc/en-us/articles/1500000278342",
+        "https://www.fastmail.com/help/articles/360058752854/"
+      ],
+      "guide": "https://emails.help/fastmail/server-settings",
+      "verified": "2026-12-21"
+    },
+    {
+      "slug": "free-fr",
+      "name": "Free Mail (France)",
+      "domains": [
+        "free.fr"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.free.fr",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.free.fr",
+          "port": 587,
+          "security": "starttls",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address, including the domain.",
+      "authentication": "Use the password associated with your Free email address.",
+      "notes": [
+        "Free says a newly created address can take up to two hours to synchronize. If you just opened the account, check webmail before recreating it on each device.",
+        "Yes. Enter the complete Free email address and enable SMTP authentication. For an app offering a STARTTLS option, use it with port 587. The IMAP connection uses SSL/TLS on 993."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://assistance.free.fr/articles/609"
+      ],
+      "guide": "https://emails.help/free-fr/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "freenet-mail",
+      "name": "freenet Mail",
+      "domains": [
+        "freenet.de"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "mx.freenet.de",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "mx.freenet.de",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "mx.freenet.de",
+          "port": 587,
+          "security": "starttls",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address, including the domain.",
+      "authentication": "The provider profile specifies password authentication over an encrypted connection. Check your account security settings for any app-password requirement.",
+      "notes": [
+        "The mx prefix looks unusual in a mail app. It is the hostname in freenet’s own client configuration for both receiving and sending.",
+        "Leave the name unchanged. The port tells the server which connection you want. Sending uses STARTTLS on 587, while synchronized incoming mail uses SSL/TLS on 993."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://autoconfig.freenet.de/mail/config-v1.1.xml"
+      ],
+      "guide": "https://emails.help/freenet-mail/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "frontier",
+      "name": "Frontier Mail",
+      "domains": [
+        "frontier.com",
+        "frontiernet.net",
+        "citilink.net",
+        "epix.net",
+        "gvni.com",
+        "newnorth.net"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "pop3": {
+          "host": "pop3.frontier.com",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.frontier.com",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address",
+      "authentication": "Use an email app that supports OAuth: Frontier says third-party email clients must be OAuth compliant.",
+      "notes": [
+        "Frontier Mail is powered by Yahoo. Frontier says to use an OAuth-compliant email app; on iPhone it adds Frontier email as a Yahoo account.",
+        "Frontier’s settings page lists POP3 and SMTP only — no IMAP server."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://frontier.com/helpcenter/categories/internet/email/troubleshooting-email/get-started/mail-server-settings",
+        "https://frontier.com/helpcenter/residential/categories/internet/email/use-frontier-yahoo-mail",
+        "https://frontier.com/helpcenter/internet/how-to-use-your-frontier-email-on-yahoo",
+        "https://content.frontier.com/-/jssmedia/documents/helpcenter/tv/frontier-tv/frontier-internet-tv-voice-user-guide.pdf?hash=AF3286BF1A1FDCAEC28654D6F8E17678&rev=c4fb9c0f2ba5470683679a540fb885b9"
+      ],
+      "guide": "https://emails.help/frontier-mail/server-settings",
+      "verified": "2026-10-29"
+    },
+    {
+      "slug": "gandi-mail",
+      "name": "Gandi Mail",
+      "domains": [],
+      "mx_patterns": [
+        "mail.gandi.net"
+      ],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "mail.gandi.net",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "mail.gandi.net",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "mail.gandi.net",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full mailbox email address",
+      "authentication": "Use the mailbox password for receiving and for authenticated SMTP.",
+      "notes": [
+        "For SMTP, enable authentication and reuse the complete incoming email address and mailbox password. If you choose port 587 instead of 465, change the encryption selection to STARTTLS too.",
+        "A forward sends messages to another mailbox. Check which address actually stores your mail and configure that mailbox. A Gandi mailbox has its own password and can be accessed using the settings below."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://docs.gandi.net/en/gandimail/standard_email_settings/"
+      ],
+      "guide": "https://emails.help/gandi-mail/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "gmail",
+      "name": "Gmail",
+      "domains": [
+        "gmail.com"
+      ],
+      "mx_patterns": [
+        "google.com",
+        "googlemail.com"
+      ],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.gmail.com",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop.gmail.com",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.gmail.com",
+          "port": 587,
+          "security": "starttls",
+          "security_documented": true,
+          "alternative": {
+            "port": 465,
+            "security": "ssl"
+          }
+        }
+      },
+      "username": "Your full email address",
+      "authentication": "Use your app’s “Sign in with Google” option where available. If you use 2-Step Verification and your app can’t sign in with Google, Google suggests an app password.",
+      "notes": [
+        "IMAP is always on for personal Gmail accounts.",
+        "POP has to be turned on first in Gmail settings under Forwarding and POP/IMAP.",
+        "Work or school accounts: check with your administrator for the correct SMTP configuration."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://support.google.com/mail/answer/7104828",
+        "https://support.google.com/mail/answer/7126229",
+        "https://developers.google.com/gmail/imap"
+      ],
+      "guide": "https://emails.help/gmail/server-settings",
+      "verified": "2026-10-23"
+    },
+    {
+      "slug": "gmx",
+      "name": "GMX",
+      "domains": [
+        "gmx.com"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.gmx.com",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop.gmx.com",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "mail.gmx.com",
+          "port": 587,
+          "security": "starttls",
+          "security_documented": true,
+          "alternative": {
+            "port": 465,
+            "security": "ssl"
+          }
+        }
+      },
+      "username": "Your full email address",
+      "authentication": "Use your regular GMX password, or an application-specific password in email programs when two-factor authentication is enabled.",
+      "notes": [
+        "POP3 and IMAP are switched off by default. Turn them on in your GMX email settings first.",
+        "Your app must support TLS 1.2 or 1.3 — older TLS versions are no longer accepted."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://support.gmx.com/pop-imap/setup-emailprogram-fails.html",
+        "https://www.gmx.com/security/2fa"
+      ],
+      "guide": "https://emails.help/gmx/server-settings",
+      "verified": "2026-10-23"
+    },
+    {
+      "slug": "gmx-net",
+      "name": "GMX (gmx.net)",
+      "domains": [
+        "gmx.net"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.gmx.net",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "mail.gmx.net",
+          "port": 587,
+          "security": "starttls",
+          "security_documented": true,
+          "alternative": {
+            "port": 465,
+            "security": "ssl"
+          }
+        }
+      },
+      "username": "Your full email address",
+      "authentication": "Use an App-Passwort for external email apps. The German help page lists the normal password as a possible cause of problems; an App-Passwort is required with two-factor authentication and for access from outside Europe, the US and Canada.",
+      "notes": [
+        "POP3 or IMAP has to be switched on in your GMX settings before you can use them.",
+        "Your app must support TLS 1.2 or 1.3."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://hilfe.gmx.net/pop-imap/imap/imap-serverdaten.html",
+        "https://hilfe.gmx.net/pop-imap/kein-empfang-mailprogramm.html",
+        "https://hilfe.gmx.net/sicherheit/gehackt/account-absichern.html"
+      ],
+      "guide": null,
+      "verified": "2026-10-23"
+    },
+    {
+      "slug": "godaddy",
+      "name": "GoDaddy Professional Email",
+      "domains": [],
+      "mx_patterns": [
+        "secureserver.net"
+      ],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.secureserver.net",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtpout.secureserver.net",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address",
+      "authentication": "Your email password — not your GoDaddy account password.",
+      "notes": [
+        "Microsoft 365 from GoDaddy uses Microsoft’s servers instead; GoDaddy recommends Exchange settings or Outlook on the web for it.",
+        "Older Workspace Email accounts use the same IMAP and SMTP servers. GoDaddy is retiring Workspace Email."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://www.godaddy.com/en-ca/help/use-imap-settings-to-add-my-professional-email-to-a-client-32204",
+        "https://www.godaddy.com/en-in/help/what-are-my-dns-settings-for-professional-email-powered-by-titan-42767"
+      ],
+      "guide": "https://emails.help/godaddy-email/server-settings",
+      "verified": "2026-10-29"
+    },
+    {
+      "slug": "hetzner-mail",
+      "name": "Hetzner Managed Email",
+      "domains": [],
+      "mx_patterns": [
+        "your-server.de"
+      ],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "mail.your-server.de",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "mail.your-server.de",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "mail.your-server.de",
+          "port": 587,
+          "security": "starttls",
+          "security_documented": true
+        }
+      },
+      "username": "Your full mailbox email address",
+      "authentication": "Use the password assigned to the mailbox.",
+      "notes": [
+        "If Outlook connects but the folder hierarchy looks wrong, check the IMAP root folder path. Hetzner suggests INBOX for affected Outlook configurations.",
+        "Hetzner specifies mail.your-server.de literally. Enter that hostname unchanged in both directions, even when your email address ends in a custom domain. The username still includes your actual domain."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://docs.hetzner.com/managed/email/set-up-email-account/setting-up-an-email-account/"
+      ],
+      "guide": "https://emails.help/hetzner-mail/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "hostinger-email",
+      "name": "Hostinger Email",
+      "domains": [],
+      "mx_patterns": [
+        "hostinger.com"
+      ],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.hostinger.com",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop.hostinger.com",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.hostinger.com",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full mailbox email address",
+      "authentication": "Use your email account password with the complete mailbox address.",
+      "notes": [
+        "The standard outgoing configuration uses SSL on 465. Hostinger also documents STARTTLS on 587. Choose one complete pairing in the client.",
+        "In hPanel, open Emails, choose Manage beside the domain and select Connect Apps & Devices. Confirm that the service is Hostinger Email before entering these hosts. A domain registered at Hostinger can use a different mail service."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://www.hostinger.com/support/1575756-how-to-get-email-account-configuration-details-for-hostinger-email/"
+      ],
+      "guide": "https://emails.help/hostinger-email/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "hover-mail",
+      "name": "Hover Email",
+      "domains": [],
+      "mx_patterns": [
+        "mx.hover.com.cust.hostedemail.com"
+      ],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "mail.hover.com",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "mail.hover.com",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "mail.hover.com",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full mailbox email address",
+      "authentication": "Use the same mailbox credentials that work in Hover webmail.",
+      "notes": [
+        "Confirm that you have a small or big mailbox. A forward alone cannot sign in. Test the mailbox password in webmail before saving it in your app.",
+        "Hover places former Vistaprint accounts on its Enhanced Email cluster B. For those accounts Hover lists mail.b.hostedemail.com for receiving and sending. Check the dedicated section of the linked guide before applying the standard settings below."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://support.hover.com/support/solutions/articles/201000064702"
+      ],
+      "guide": "https://emails.help/hover-mail/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "icloud",
+      "name": "iCloud Mail",
+      "domains": [
+        "icloud.com"
+      ],
+      "mx_patterns": [
+        "mail.icloud.com"
+      ],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.mail.me.com",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.mail.me.com",
+          "port": 587,
+          "security": "starttls",
+          "security_documented": true
+        }
+      },
+      "username": "IMAP: usually the part of your address before the @ (try the full address if that fails). SMTP: your full iCloud address.",
+      "authentication": "An app-specific password, generated from your Apple Account — not your normal Apple password.",
+      "notes": [
+        "iCloud Mail doesn’t support POP.",
+        "On Apple devices that meet iCloud’s requirements, use the built-in iCloud settings instead.",
+        "Thunderbird uses the documented usual IMAP local part and full SMTP address; if IMAP fails, Apple recommends trying the full address."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://support.apple.com/en-us/102525"
+      ],
+      "guide": "https://emails.help/icloud-mail/server-settings",
+      "verified": "2026-10-23"
+    },
+    {
+      "slug": "inbox-lv",
+      "name": "Inbox.lv",
+      "domains": [
+        "inbox.lv"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "mail.inbox.lv",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "mail.inbox.lv",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "mail.inbox.lv",
+          "port": 587,
+          "security": "starttls",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address, including the domain.",
+      "authentication": "The provider profile specifies password authentication over an encrypted connection. Check your account security settings for any app-password requirement.",
+      "notes": [
+        "Inbox.lv lists mail.inbox.lv for all three services. In a client with one security menu per server, the incoming and outgoing choices are different.",
+        "The published IMAP setup begins with SSL/TLS on 993. The SMTP profile starts on port 587 and upgrades with STARTTLS. Look for a separate outgoing security menu instead of copying your incoming selection."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://autoconfig.inbox.lv/mail/config-v1.1.xml"
+      ],
+      "guide": "https://emails.help/inbox-lv/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "infomaniak",
+      "name": "Infomaniak Mail",
+      "domains": [],
+      "mx_patterns": [
+        "infomaniak.ch"
+      ],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "mail.infomaniak.com",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "mail.infomaniak.com",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "mail.infomaniak.com",
+          "port": 587,
+          "security": "starttls",
+          "security_documented": true
+        }
+      },
+      "username": "Your full mailbox email address",
+      "authentication": "Use the password generated for the email address being configured.",
+      "notes": [
+        "Enter the complete mailbox address in both username fields. Infomaniak also lists POP on 995 with SSL but recommends IMAP for synchronization.",
+        "Infomaniak uses mail.infomaniak.com for both directions. IMAP uses SSL on 993. For SMTP, the recommended port is 587 with STARTTLS. Check the outgoing security selector separately if you can receive but cannot send."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://www.infomaniak.com/fr/support/faq/2427/service-mail-synchroniser-les-e-mails-sur-vos-equipements-via-un-client-de-messagerie-ou-lapplication-web"
+      ],
+      "guide": "https://emails.help/infomaniak/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "init7",
+      "name": "Init7 Mail",
+      "domains": [
+        "init7.net"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imaps.init7.net",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtps.init7.net",
+          "port": 587,
+          "security": "starttls",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address, including the domain.",
+      "authentication": "The provider profile specifies password authentication over an encrypted connection. Check your account security settings for any app-password requirement.",
+      "notes": [
+        "The outgoing host is spelled smtps.init7.net, but the provider’s profile pairs it with STARTTLS on 587. The final s in the hostname is not a port instruction.",
+        "Edit the outgoing account manually and select STARTTLS with 587. Keep the incoming account on imaps.init7.net with SSL/TLS on 993. Check both saved names after leaving the setup screen."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://autoconfig.init7.net/mail/config-v1.1.xml"
+      ],
+      "guide": "https://emails.help/init7/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "interia",
+      "name": "Interia Mail",
+      "domains": [
+        "interia.pl"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "poczta.interia.pl",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "poczta.interia.pl",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "poczta.interia.pl",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address, including the domain.",
+      "authentication": "The provider profile specifies password authentication over an encrypted connection. Check your account security settings for any app-password requirement.",
+      "notes": [
+        "The Polish word poczta is part of the hostname. Enter poczta.interia.pl as written for both receiving and sending, even in an English-language app.",
+        "Use 993 for an IMAP account and 995 for POP. Changing just the number does not convert a POP account to IMAP. If the current account contains locally downloaded mail, save a copy before switching."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://autoconfig.interia.pl/mail/config-v1.1.xml"
+      ],
+      "guide": "https://emails.help/interia/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "juno",
+      "name": "Juno",
+      "domains": [
+        "juno.com"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "pop3": {
+          "host": "pop.juno.com",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.juno.com",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address (memberid@juno.com)",
+      "authentication": "Use your Juno email password. For outgoing mail, select Require Sign-in.",
+      "notes": [
+        "Juno publishes no IMAP server — POP3 only. Set “Delete email from server” to Never so a second device and webmail can still see your mail.",
+        "Outgoing mail needs authentication: tick Require Sign-in on the SMTP server.",
+        "Juno’s help pages have not been revised in years — its setup page still lists Outlook Express. Re-check these values against Juno before relying on them."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://help.juno.com/support/webmail/wm-email-setup.html",
+        "https://help.juno.com/support/webmail/mobile/droid.html"
+      ],
+      "guide": "https://emails.help/juno/server-settings",
+      "verified": "2026-11-02"
+    },
+    {
+      "slug": "libero-mail",
+      "name": "Libero Mail",
+      "domains": [
+        "libero.it"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imapmail.libero.it",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.libero.it",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address, including the domain.",
+      "authentication": "The provider profile specifies password authentication over an encrypted connection. Check your account security settings for any app-password requirement.",
+      "notes": [
+        "Libero’s IMAP hostname starts with imapmail, all one word. It is easy to miss the second half when entering the name on a phone.",
+        "No. The published outgoing server is smtp.libero.it. Keep the complete Libero address as the username in both places and verify that the app retained the separate outgoing name."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://autoconfig.libero.it/mail/config-v1.1.xml"
+      ],
+      "guide": "https://emails.help/libero-mail/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "mail-com",
+      "name": "mail.com",
+      "domains": [
+        "mail.com"
+      ],
+      "mx_patterns": [
+        "mail.com"
+      ],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.mail.com",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop.mail.com",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.mail.com",
+          "port": 587,
+          "security": "starttls",
+          "security_documented": true,
+          "alternative": {
+            "port": 465,
+            "security": "ssl"
+          }
+        }
+      },
+      "username": "Your full email address",
+      "authentication": "Your mail.com password. For an external email program you can instead create an application-specific password under Security Options and enter it in place of your regular password.",
+      "notes": [
+        "POP3, IMAP and SMTP are mail.com Premium features only — free accounts use the website or the mail.com Mail app.",
+        "Access is switched off by default: Email › Settings › POP3 & IMAP › “Enable access to this account via POP3 and IMAP”. mail.com turns it off again after long non-use."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://support.mail.com/pop-imap/toggle.html",
+        "https://support.mail.com/pop-imap/setup-emailprogram-fails.html",
+        "https://support.mail.com/security/2fa/application-specific-passwords.html"
+      ],
+      "guide": "https://emails.help/mail-com/server-settings",
+      "verified": "2026-12-21"
+    },
+    {
+      "slug": "mail-de",
+      "name": "mail.de",
+      "domains": [
+        "mail.de"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.mail.de",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop.mail.de",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.mail.de",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address, including the domain.",
+      "authentication": "The provider profile specifies password authentication over an encrypted connection. Check your account security settings for any app-password requirement.",
+      "notes": [
+        "If messages arrive but none leave, compare the outgoing server in your app with smtp.mail.de. The mail.de help page also describes routers that limit which outgoing servers clients may use.",
+        "Yes, when the security field is STARTTLS. mail.de also publishes 465 for SSL/TLS. Check the pair on your existing outgoing identity before adding another account."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://autoconfig.mail.de/mail/config-v1.1.xml",
+        "https://mail.de/de/hilfe/nachrichten/externe_e-mail_clients/pop3-imap-smtp_einstellungen"
+      ],
+      "guide": "https://emails.help/mail-de/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "mail-ee",
+      "name": "Mail.ee",
+      "domains": [
+        "mail.ee"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "mail.ee",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "mail.ee",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "mail.ee",
+          "port": 587,
+          "security": "starttls",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address, including the domain.",
+      "authentication": "The provider profile specifies password authentication over an encrypted connection. Check your account security settings for any app-password requirement.",
+      "notes": [
+        "For this service the mail server is simply mail.ee. Check the proposed name carefully if your client automatically adds another mail prefix.",
+        "The provider lists mail.ee even for outgoing mail. Enter that name with port 587 and STARTTLS. The incoming side uses the same name with a separate SSL/TLS connection."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://autoconfig.mail.ee/mail/config-v1.1.xml"
+      ],
+      "guide": "https://emails.help/mail-ee/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "mail-ru",
+      "name": "Mail.ru",
+      "domains": [
+        "mail.ru",
+        "inbox.ru",
+        "list.ru",
+        "bk.ru"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.mail.ru",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop.mail.ru",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.mail.ru",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address, including the domain.",
+      "authentication": "Use OAuth2 where offered for IMAP and SMTP, or the mail-program password for manual password sign-in.",
+      "notes": [
+        "Keep your full address, including its actual domain. The client profile lists the same mail.ru servers for inbox.ru, list.ru and bk.ru accounts.",
+        "Mail.ru directs password-based clients to use a password created for the mail program. Create one in the account security settings. Do not paste it into a support request or send it to anyone."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://autoconfig.mail.ru/mail/config-v1.1.xml",
+        "https://help.mail.ru/mail/login/mailer/#setup/"
+      ],
+      "guide": "https://emails.help/mail-ru/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "mailbox-org",
+      "name": "mailbox.org",
+      "domains": [
+        "mailbox.org"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.mailbox.org",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop3.mailbox.org",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.mailbox.org",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address, including the domain.",
+      "authentication": "The provider profile specifies password authentication over an encrypted connection. Check your account security settings for any app-password requirement.",
+      "notes": [
+        "The name after the @ sign stays the same, but each service has its own prefix. In particular, the POP hostname starts with pop3, including the number.",
+        "The provider lists IMAP on 143 with STARTTLS as well as 993 with SSL/TLS. Check the security field before changing the port. A plain connection on 143 is not the listed STARTTLS setup."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://autoconfig.mailbox.org/mail/config-v1.1.xml"
+      ],
+      "guide": "https://emails.help/mailbox-org/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "microsoft-365",
+      "name": "Microsoft 365",
+      "domains": [],
+      "mx_patterns": [
+        "mail.protection.outlook.com"
+      ],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "outlook.office365.com",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "outlook.office365.com",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.office365.com",
+          "port": 587,
+          "security": "starttls",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address",
+      "authentication": "Sign in with your work or school account in an app that supports Microsoft’s modern sign-in (OAuth 2.0). Exchange Online no longer accepts a plain password for IMAP or POP. Sending with a password (SMTP AUTH) works only where your administrator allows it, and Microsoft is retiring it.",
+      "notes": [
+        "Your organisation’s administrator can turn POP, IMAP or SMTP off for your mailbox. If these settings don’t work, ask them first.",
+        "Accounts operated by 21Vianet (China) use different servers.",
+        "Microsoft has turned off password (Basic) sign-in for IMAP and POP in all Exchange Online tenants, and it cannot be turned back on. An app that only asks for a password will not connect."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://support.microsoft.com/en-us/topic/775748a1-0075-40fd-b630-1d2a84be081a",
+        "https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/deprecation-of-basic-authentication-exchange-online"
+      ],
+      "guide": "https://emails.help/microsoft-365/smtp-settings",
+      "verified": "2026-12-16"
+    },
+    {
+      "slug": "migadu",
+      "name": "Migadu",
+      "domains": [],
+      "mx_patterns": [
+        "migadu.com"
+      ],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.migadu.com",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop.migadu.com",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.migadu.com",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full mailbox email address",
+      "authentication": "Choose normal password authentication for both connections.",
+      "notes": [
+        "If automatic setup is unavailable for your domain, enter the servers below manually. Choose IMAP when more than one device needs access to the same folders.",
+        "Check both username fields in the manual setup screen. Migadu expects the complete address entered at the start of setup in both places. A saved outgoing identity for a different mailbox can make receiving work while sending fails."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://www.migadu.com/guides/thunderbird/",
+        "https://www.migadu.com/guides/"
+      ],
+      "guide": "https://emails.help/migadu/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "namecheap-private-email",
+      "name": "Namecheap Private Email",
+      "domains": [],
+      "mx_patterns": [
+        "privateemail.com"
+      ],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "mail.privateemail.com",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "mail.privateemail.com",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "mail.privateemail.com",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full mailbox email address",
+      "authentication": "Use an application password created for this Private Email mailbox.",
+      "notes": [
+        "Keep mail.privateemail.com as the hostname for both directions. Enable outgoing authentication and leave Secure Password Authentication (SPA) off.",
+        "Open Private Email settings and check Connect third-party apps. Enable the protocol you intend to use. Create an application password for the mailbox and enter it in the client. This guide covers Private Email and does not apply to cPanel mailboxes."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://www.namecheap.com/support/knowledgebase/article.aspx/1179/2175/general-private-email-configuration-for-mail-clients-and-mobile-devices/"
+      ],
+      "guide": "https://emails.help/namecheap-private-email/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "netzero",
+      "name": "NetZero",
+      "domains": [
+        "netzero.com",
+        "netzero.net"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "pop3": {
+          "host": "pop.netzero.com",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.netzero.com",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Conflicting instructions: NetZero Member ID or full email address",
+      "authentication": "Use your NetZero email password. Outgoing mail requires sign-in.",
+      "notes": [
+        "NetZero publishes no IMAP server — POP3 only. Set “Delete email from server” to Never so a second device and webmail can still see your mail.",
+        "Webmail is on netzero.net; addresses and mail servers are on netzero.com. A hostname that looks almost right is usually this.",
+        "Outgoing mail needs authentication: tick Require Sign-in on the SMTP server.",
+        "Username conflict: NetZero POP settings and older Outlook Express/Mac Mail guides specify Member ID without @netzero.com; its Thunderbird and separate manual Mac Mail instructions use the full email address. No automatic username mapping."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://help.netzero.net/support/webmail/wm-email-setup.html",
+        "https://help.netzero.net/support/webmail/mobile/droid.html",
+        "https://help.netzero.net/nzhelp/support-home-page/service-help/email/pop-settings/",
+        "https://help.netzero.net/support/email/email-setup-msoex6.html",
+        "https://help.netzero.net/nzhelp/support-home-page/service-help/email/email-setup/",
+        "https://help.netzero.net/support/email/email-setup-macmail.html"
+      ],
+      "guide": "https://emails.help/netzero/server-settings",
+      "verified": "2026-11-02"
+    },
+    {
+      "slug": "optimum",
+      "name": "Optimum Email",
+      "domains": [
+        "optimum.net"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "mail.optimum.net",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "mail.optimum.net",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "mail.optimum.net",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address",
+      "authentication": "The password for your email address. Turn on “My outgoing server requires authentication”.",
+      "notes": [
+        "Optimum recommends IMAP if you read email on more than one device.",
+        "Settings checked against Optimum’s FAQ “Can I access my Optimum or Suddenlink email using an email client?” on 1 December 2026: IMAP mail.optimum.net 993, POP mail.optimum.net 995, SMTP mail.optimum.net 465, all SSL. The FAQ is rendered by JavaScript, so a plain HTTP fetch does not show the values."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://www.optimum.net/FAQ/#/answers/a_id/216"
+      ],
+      "guide": "https://emails.help/optimum-email/server-settings",
+      "verified": "2026-12-01"
+    },
+    {
+      "slug": "orange-mail",
+      "name": "Orange Mail",
+      "domains": [
+        "orange.fr",
+        "wanadoo.fr"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.orange.fr",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop.orange.fr",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.orange.fr",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address, including the domain.",
+      "authentication": "Use the dedicated email application password for receiving and sending.",
+      "notes": [
+        "For an older @wanadoo.fr address, the servers still end in orange.fr. Enter the full Wanadoo address when the app asks who is signing in.",
+        "Orange specifies a dedicated password for third-party mail software. Check the password saved for both IMAP and SMTP. If you can read messages but cannot reply, check that the outgoing server requires authentication."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://assistance.orange.fr/nid/434630"
+      ],
+      "guide": "https://emails.help/orange-mail/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "outlook",
+      "name": "Outlook.com",
+      "domains": [
+        "outlook.com",
+        "hotmail.com",
+        "live.com"
+      ],
+      "mx_patterns": [
+        "olc.protection.outlook.com"
+      ],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "outlook.office365.com",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "outlook.office365.com",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp-mail.outlook.com",
+          "port": 587,
+          "security": "starttls",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address",
+      "authentication": "Choose Sign in with Microsoft. Your email app must support OAuth2. A password-only setup will not work.",
+      "notes": [
+        "POP and IMAP access are off by default. Turn them on in Outlook.com under Settings › Mail › Forwarding and IMAP."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://support.microsoft.com/en-us/outlook/pop-imap-and-smtp-settings-for-outlook-com"
+      ],
+      "guide": "https://emails.help/outlook/server-settings",
+      "verified": "2026-12-18"
+    },
+    {
+      "slug": "post-luxembourg",
+      "name": "POST Luxembourg",
+      "domains": [
+        "pt.lu"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.pt.lu",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop.pt.lu",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.pt.lu",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true,
+          "alternative": {
+            "port": 587,
+            "security": "starttls"
+          }
+        }
+      },
+      "username": "Your full address, including @pt.lu",
+      "authentication": null,
+      "notes": [
+        "Encryption is required: POST has been switching off unencrypted and unauthenticated connections since 23 January 2024.",
+        "On iOS 17, POST says to use port 587 with STARTTLS for outgoing mail."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://support.pt.lu/generic-email-client-configuration/",
+        "https://support.pt.lu/email-client-configuration-pt-lu/"
+      ],
+      "guide": "https://emails.help/post-luxembourg/server-settings",
+      "verified": "2026-12-13"
+    },
+    {
+      "slug": "posteo",
+      "name": "Posteo",
+      "domains": [
+        "posteo.de",
+        "posteo.com",
+        "posteo.net",
+        "posteo.us",
+        "posteo.at",
+        "posteo.ch",
+        "posteo.co.uk"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "posteo.de",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "posteo.de",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "posteo.de",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address, including the domain.",
+      "authentication": "Use the mail-app credential from your Posteo account. The profile describes password authentication, without identifying the credential type.",
+      "notes": [
+        "Posteo publishes the same host for IMAP, POP and SMTP. Keep posteo.de in the server field even if your address ends in posteo.net, posteo.com or posteo.us.",
+        "Keep the address you sign in with, including its actual suffix. The profile uses the whole address as the username. Changing the ending in both fields can send the app looking for a different account."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://autoconfig.posteo.de/mail/config-v1.1.xml"
+      ],
+      "guide": "https://emails.help/posteo/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "proton",
+      "name": "Proton Mail",
+      "domains": [
+        "proton.me",
+        "protonmail.com"
+      ],
+      "mx_patterns": [
+        "protonmail.ch"
+      ],
+      "client_access": false,
+      "notes": [],
+      "undocumented": [],
+      "sources": [
+        "https://proton.me/support/imap-smtp-and-pop3-setup",
+        "https://proton.me/support/smtp-submission"
+      ],
+      "guide": "https://emails.help/proton-mail/server-settings",
+      "verified": "2026-12-16"
+    },
+    {
+      "slug": "purelymail",
+      "name": "Purelymail",
+      "domains": [
+        "purelymail.com"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.purelymail.com",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop3.purelymail.com",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.purelymail.com",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address, including the domain.",
+      "authentication": "Use your mailbox password, or an app password when two-factor authentication is enabled.",
+      "notes": [
+        "For mail hosted at Purelymail, enter the provider’s server names even when the part after @ belongs to your business. Purelymail warns that POP downloads may remove messages from the server.",
+        "If two-factor authentication is enabled, Purelymail requires an app password. Create one for the device. For clients that only support STARTTLS for outgoing mail, the provider also lists port 587."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://purelymail.com/docs/setup/technical",
+        "https://purelymail.com/docs/deviceSetup",
+        "https://autoconfig.purelymail.com/mail/config-v1.1.xml"
+      ],
+      "guide": "https://emails.help/purelymail/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "runbox",
+      "name": "Runbox",
+      "domains": [
+        "runbox.com",
+        "runbox.no",
+        "rbx.run",
+        "rbx.email",
+        "offshore.rocks",
+        "mailhouse.biz"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "mail.runbox.com",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "mail.runbox.com",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "mail.runbox.com",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Use the primary Runbox address shown in webmail, never an alias.",
+      "authentication": "Use the password for the primary Runbox account.",
+      "notes": [
+        "Use the username shown in Runbox webmail. Aliases cannot sign in. Adding a custom domain later may leave your original username unchanged.",
+        "Runbox restricts outgoing mail on a new account until you confirm your alternative email address or pay for a subscription. Check the validation message at the alternative address before changing SMTP ports."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://help.runbox.com/email-program-settings/"
+      ],
+      "guide": "https://emails.help/runbox/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "seznam",
+      "name": "Seznam Email",
+      "domains": [
+        "seznam.cz"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.seznam.cz",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop3.seznam.cz",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.seznam.cz",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address, including the domain.",
+      "authentication": "The profile offers OAuth2 and password sign-in. Two-factor verification can require a separate app password.",
+      "notes": [
+        "If the sign-in window opens in your browser, follow Seznam’s authorization flow. If the client asks for a password directly, check the account’s two-factor settings.",
+        "Seznam says a special access password may be necessary with two-factor verification. Check its mail application instructions and make sure outgoing authentication is enabled before retrying."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://autoconfig.seznam.cz/mail/config-v1.1.xml",
+        "https://o-seznam.cz/napoveda/email/mohlo-by-se-hodit/postovni-programy-a-aplikace/"
+      ],
+      "guide": "https://emails.help/seznam/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "sfr-mail",
+      "name": "SFR Mail",
+      "domains": [
+        "sfr.fr",
+        "neuf.fr",
+        "cegetel.net",
+        "9online.fr"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.sfr.fr",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop.sfr.fr",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.sfr.fr",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "SFR calls for a full email address. Confirm the account identifier for legacy domains.",
+      "authentication": "SFR lists normal password authentication.",
+      "notes": [
+        "SFR lists the same mail hosts for several address endings. Its incoming examples also show a different domain. Confirm your actual mailbox identifier rather than changing your address to match the example.",
+        "For authenticated mail submission, SFR pairs 465 with SSL/TLS and 587 with STARTTLS. If your client offers both, check the outgoing pair independently of the IMAP setting."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://assistance.sfr.fr/sfrmail-appli/sfrmail/configurer-messagerie-recevoir-email-sfr.html"
+      ],
+      "guide": "https://emails.help/sfr-mail/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "sky-email",
+      "name": "Sky Yahoo Mail",
+      "domains": [
+        "sky.com"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.tools.sky.com",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop.tools.sky.com",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.tools.sky.com",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full mailbox email address",
+      "authentication": "Follow the Sky iD sign-in instructions for your device. Sky also lists a 16-digit app password in some configurations.",
+      "notes": [
+        "Use your full Sky address for outgoing mail as well as incoming mail.",
+        "Use the Sky-specific server names shown in the account setup instructions."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://www.sky.com/help/articles/getting-started-with-sky-yahoo-mail"
+      ],
+      "guide": "https://emails.help/sky-email/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "soverin",
+      "name": "Soverin",
+      "domains": [
+        "soverin.net"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.soverin.net",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.soverin.net",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true,
+          "alternative": {
+            "port": 587,
+            "security": "starttls"
+          }
+        }
+      },
+      "username": "Your full email address",
+      "authentication": null,
+      "notes": [
+        "IMAP also works on port 143 with STARTTLS."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://soverin.zammad.com/help/en-gb/12-email-apps-and-imap/38-imap-and-smtp-settings"
+      ],
+      "guide": null,
+      "verified": "2026-12-13"
+    },
+    {
+      "slug": "spectrum-brighthouse",
+      "name": "Spectrum Email (Bright House)",
+      "domains": [
+        "brighthouse.com",
+        "bak.rr.com",
+        "bham.rr.com",
+        "cfl.rr.com",
+        "emore.rr.com",
+        "eufala.rr.com",
+        "indy.rr.com",
+        "mi.rr.com",
+        "panhandle.rr.com",
+        "tampabay.rr.com"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "mail.brighthouse.com",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "mail.brighthouse.com",
+          "port": 587,
+          "security": null,
+          "security_documented": false
+        }
+      },
+      "username": "Your full Spectrum-provided email address",
+      "authentication": "Your Spectrum email password. Outgoing mail requires authentication.",
+      "notes": [
+        "Spectrum lists IMAP with SSL on, incoming port 993 and outgoing port 587.",
+        "Spectrum's first-party guidance lists SSL on and SMTP port 587, but does not distinguish implicit TLS from STARTTLS. SMTP security remains undocumented."
+      ],
+      "undocumented": [
+        "smtp_security"
+      ],
+      "sources": [
+        "https://www.spectrum.net/support/internet/mobile-email-setup",
+        "https://www.spectrum.net/support/internet/spectrum-basic-email-troubleshooting",
+        "https://www.spectrum.net/support/internet/email-settings/?chat-redirect=true",
+        "https://www.spectrum.net/support/internet/email-settings/?SourceApp=MSA"
+      ],
+      "guide": "https://emails.help/spectrum-email/server-settings",
+      "verified": "2026-10-29"
+    },
+    {
+      "slug": "spectrum-charter",
+      "name": "Spectrum Email (Charter)",
+      "domains": [
+        "spectrum.net",
+        "charter.net",
+        "bresnan.net"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "mobile.charter.net",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "mobile.charter.net",
+          "port": 587,
+          "security": null,
+          "security_documented": false
+        }
+      },
+      "username": "Your full Spectrum-provided email address",
+      "authentication": "Your Spectrum email password. Outgoing mail requires authentication.",
+      "notes": [
+        "Spectrum lists IMAP with SSL on, incoming port 993 and outgoing port 587.",
+        "Spectrum's first-party guidance lists SSL on and SMTP port 587, but does not distinguish implicit TLS from STARTTLS. SMTP security remains undocumented."
+      ],
+      "undocumented": [
+        "smtp_security"
+      ],
+      "sources": [
+        "https://www.spectrum.net/support/internet/mobile-email-setup",
+        "https://www.spectrum.net/support/internet/spectrum-basic-email-troubleshooting",
+        "https://www.spectrum.net/support/internet/email-settings/?chat-redirect=true",
+        "https://www.spectrum.net/support/internet/email-settings/?SourceApp=MSA"
+      ],
+      "guide": "https://emails.help/spectrum-email/server-settings",
+      "verified": "2026-10-29"
+    },
+    {
+      "slug": "spectrum-twc",
+      "name": "Spectrum Email (Roadrunner / TWC)",
+      "domains": [
+        "twc.com",
+        "roadrunner.com",
+        "*.rr.com"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "mail.twc.com",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "mail.twc.com",
+          "port": 587,
+          "security": null,
+          "security_documented": false
+        }
+      },
+      "username": "Your full Spectrum-provided email address",
+      "authentication": "Your Spectrum email password. Outgoing mail requires authentication.",
+      "notes": [
+        "Spectrum lists IMAP with SSL on, incoming port 993 and outgoing port 587.",
+        "Two-domain accounts (roadrunner.com / adelphia.net, mi.rr.com / twmi.rr.com, nycap.rr.com / berkshire.rr.com): sign in to email apps with the roadrunner.com, mi.rr.com or nycap.rr.com address.",
+        "Spectrum's guidance covers domains ending in .rr.com after the Bright House exceptions, not bare rr.com. SSL on with SMTP port 587 does not establish the encryption mode."
+      ],
+      "undocumented": [
+        "smtp_security"
+      ],
+      "sources": [
+        "https://www.spectrum.net/support/internet/mobile-email-setup",
+        "https://www.spectrum.net/support/internet/spectrum-basic-email-troubleshooting",
+        "https://www.spectrum.net/support/internet/email-settings/?chat-redirect=true",
+        "https://www.spectrum.net/support/internet/email-settings/?SourceApp=MSA"
+      ],
+      "guide": "https://emails.help/spectrum-email/server-settings",
+      "verified": "2026-10-29"
+    },
+    {
+      "slug": "startmail",
+      "name": "StartMail",
+      "domains": [
+        "startmail.com"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.startmail.com",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.startmail.com",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address, including the domain.",
+      "authentication": "The provider profile specifies password authentication over an encrypted connection. Check your account security settings for any app-password requirement.",
+      "notes": [
+        "If your app offers only STARTTLS, open manual setup. StartMail uses SSL/TLS from the start on port 465.",
+        "Keep imap.startmail.com and smtp.startmail.com as the two hostnames. The account address goes in the username field. Confirm the sign-in address and device credential in StartMail before adding a sending alias."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://autoconfig.startmail.com/mail/config-v1.1.xml"
+      ],
+      "guide": "https://emails.help/startmail/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "strato-mail",
+      "name": "STRATO Mail",
+      "domains": [],
+      "mx_patterns": [
+        "rzone.de"
+      ],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.strato.de",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop3.strato.de",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.strato.de",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full mailbox email address",
+      "authentication": "Select normal password authentication and enter your complete email address.",
+      "notes": [
+        "These settings cover STRATO hosting packages and managed servers. Keep encryption enabled and choose the normal password option in your app.",
+        "STRATO reserves its smarthost settings for server-side relaying. For an ordinary desktop or phone app, use smtp.strato.de with SSL/TLS on 465. A relay configuration copied from a server guide can prevent normal submission."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://www.strato.de/faq/mail/e-mailserver-adressen-ports-ssl-tls/"
+      ],
+      "guide": "https://emails.help/strato-mail/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "suddenlink",
+      "name": "Suddenlink Email (Optimum)",
+      "domains": [
+        "suddenlink.net"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.suddenlink.net",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop.suddenlink.net",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.suddenlink.net",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address",
+      "authentication": "The password for your email address. Turn on “My outgoing server requires authentication”.",
+      "notes": [
+        "Settings checked against Optimum’s FAQ “Can I access my Optimum or Suddenlink email using an email client?” on 1 December 2026: IMAP imap.suddenlink.net 993, POP pop.suddenlink.net 995, SMTP smtp.suddenlink.net 465, all SSL. The FAQ is rendered by JavaScript, so a plain HTTP fetch does not show the values."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://www.optimum.net/FAQ/#/answers/a_id/216"
+      ],
+      "guide": "https://emails.help/optimum-email/server-settings",
+      "verified": "2026-12-01"
+    },
+    {
+      "slug": "talktalk",
+      "name": "TalkTalk Mail (incl. Pipex)",
+      "domains": [
+        "talktalk.net",
+        "pipex.com",
+        "dsl.pipex.com",
+        "dial.pipex.com"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "mail.talktalk.net",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "mail.talktalk.net",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.talktalk.net",
+          "port": 587,
+          "security": "starttls",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address",
+      "authentication": null,
+      "notes": [
+        "Pipex addresses use the same TalkTalk servers, signing in with the full Pipex address.",
+        "TalkTalk no longer accepts MD5 password encryption or Secure Password Authentication (SPA); use normal password sign-in.",
+        "Older hostnames such as imap.dsl.pipex.com no longer work after TalkTalk’s move to secure settings."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://help-centre.talktalk.co.uk/Email/Set_up_TalkTalk_email/Email_settings_to_access_TalkTalk_emails",
+        "https://community.talktalk.co.uk/t5/Email/Lost-Pipex-authentication/m-p/2954010"
+      ],
+      "guide": null,
+      "verified": "2026-12-13"
+    },
+    {
+      "slug": "telia-mail",
+      "name": "Telia Mail",
+      "domains": [
+        "telia.com"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "mailin.telia.com",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "mailin.telia.com",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "mailout.telia.com",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address, including the domain.",
+      "authentication": "The provider profile specifies password authentication over an encrypted connection. Check your account security settings for any app-password requirement.",
+      "notes": [
+        "Telia separates the servers by direction. Both incoming protocols use mailin.telia.com. The outgoing field takes mailout.telia.com, regardless of whether you read mail with IMAP or POP.",
+        "Your app may store a separate outgoing identity. Open its SMTP settings and check the mailout host. Use 465 with SSL/TLS or 587 with STARTTLS, as listed in the Telia profile."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://autoconfig.telia.com/mail/config-v1.1.xml"
+      ],
+      "guide": "https://emails.help/telia-mail/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "telstra-mail",
+      "name": "Telstra Mail",
+      "domains": [
+        "telstra.com",
+        "bigpond.com",
+        "bigpond.net.au"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.telstra.com",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop.telstra.com",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.telstra.com",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address, including the domain.",
+      "authentication": "Enable SMTP authentication. Telstra offers app-specific passwords in webmail.",
+      "notes": [
+        "An address ending in bigpond.com can use imap.telstra.com. Keep the original BigPond address as your username. Telstra recommends IMAP for devices that need the same read and reply status.",
+        "Telstra advises removing old app-specific passwords after a reset. Check Settings → Accounts in webmail. If the phone uses an app password, generate a replacement for that app and update the saved connection."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://www.telstra.com.au/support/email/imap-pop-smtp-mail-server-settings",
+        "https://www.telstra.com.au/support/email/app-specific-password"
+      ],
+      "guide": "https://emails.help/telstra-mail/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "tiscali-mail",
+      "name": "Tiscali Mail (Italy)",
+      "domains": [
+        "tiscali.it"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.tiscali.it",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop.tiscali.it",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.tiscali.it",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address, including the domain.",
+      "authentication": "The provider profile specifies password authentication over an encrypted connection. Check your account security settings for any app-password requirement.",
+      "notes": [
+        "Tiscali’s Italian setup guide uses a full address as the account name. These instructions cover tiscali.it. A similarly named mailbox in another country may have a different operator.",
+        "Choose IMAP for access to the same mailbox from both devices. Tiscali warns about using POP on multiple devices. Check for local-only messages on the first computer before changing it."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://autoconfig.tiscali.it/mail/config-v1.1.xml",
+        "https://assistenza.tiscali.it/servizi/guida/parametri-mail/"
+      ],
+      "guide": "https://emails.help/tiscali-mail/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "tuta",
+      "name": "Tuta Mail",
+      "domains": [
+        "tuta.com",
+        "tutanota.com",
+        "tutanota.de",
+        "tutamail.com",
+        "tuta.io",
+        "keemail.me"
+      ],
+      "mx_patterns": [],
+      "client_access": false,
+      "notes": [],
+      "undocumented": [],
+      "sources": [
+        "https://tuta.com/blog/beta-time-is-over-release-notes",
+        "https://tuta.com/support/howto"
+      ],
+      "guide": "https://emails.help/tuta/server-settings",
+      "verified": "2026-12-13"
+    },
+    {
+      "slug": "ukr-net",
+      "name": "UKR.NET",
+      "domains": [
+        "ukr.net"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.ukr.net",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.ukr.net",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address, including the domain.",
+      "authentication": "The provider profile specifies password authentication over an encrypted connection. Check your account security settings for any app-password requirement.",
+      "notes": [
+        "The published incoming and outgoing server names use ukr.net, but the username field needs the entire address. Check for an app that silently removes the domain.",
+        "Set the outgoing name to smtp.ukr.net and use the complete email address again. The provider profile uses SSL/TLS on 465 for sending and 993 for IMAP."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://autoconfig.ukr.net/mail/config-v1.1.xml"
+      ],
+      "guide": "https://emails.help/ukr-net/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "verizon",
+      "name": "Verizon.net (AOL Mail)",
+      "domains": [
+        "verizon.net"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.aol.com",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop.verizon.net",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.verizon.net",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full address, including @verizon.net",
+      "authentication": "Use an app that supports OAuth2, or create an AOL app password.",
+      "notes": [
+        "Verizon retired its email service; verizon.net addresses that moved to AOL use these AOL-published settings.",
+        "If your verizon.net address moved to Yahoo instead, use Yahoo Mail’s settings."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://help.aol.com/articles/how-do-i-set-up-other-email-applications-to-send-and-receive-my-verizon-net-mail"
+      ],
+      "guide": "https://emails.help/verizon-email/server-settings",
+      "verified": "2026-10-29"
+    },
+    {
+      "slug": "virgilio-mail",
+      "name": "Virgilio Mail",
+      "domains": [
+        "virgilio.it"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "in.virgilio.it",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "out.virgilio.it",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full email address, including the domain.",
+      "authentication": "The provider profile specifies password authentication over an encrypted connection. Check your account security settings for any app-password requirement.",
+      "notes": [
+        "An automatic setup wizard may construct a hostname from the protocol name. Virgilio uses in.virgilio.it for IMAP and out.virgilio.it for SMTP instead.",
+        "Open the outgoing identity assigned to your Virgilio address. Check for out.virgilio.it, SSL/TLS on 465 and the full address. Keep the working incoming entry intact."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://autoconfig.virgilio.it/mail/config-v1.1.xml"
+      ],
+      "guide": "https://emails.help/virgilio-mail/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "virgin-media-email",
+      "name": "Virgin Media Mail",
+      "domains": [
+        "virginmedia.com",
+        "blueyonder.co.uk",
+        "virgin.net",
+        "ntlworld.com"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.virginmedia.com",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop3.virginmedia.com",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.virginmedia.com",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "Your full mailbox email address",
+      "authentication": "Your Virgin Media Mail app password, created for third-party email apps — not your My Virgin Media password.",
+      "notes": [
+        "After generating a replacement app password, update every connected app.",
+        "Confirm your current service before configuring the account. These settings describe Virgin Media Mail.",
+        "Virgin Media is moving its email service to Junara. If you have had a letter or email about the move, follow its instructions before the date it gives you; a mailbox that misses its date can stop working in email apps even with the right settings."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://www.virginmedia.com/help/virgin-media-mail-email-settings",
+        "https://www.virginmedia.com/help/email-1/email-service-change",
+        "https://www.virginmedia.com/help/email",
+        "https://www.virginmedia.com/help/virgin-media-mail-my-email-account-is-locked"
+      ],
+      "guide": "https://emails.help/virgin-media-email/server-settings",
+      "verified": "2026-12-16"
+    },
+    {
+      "slug": "vivaldi-mail",
+      "name": "Vivaldi Webmail",
+      "domains": [
+        "vivaldi.net"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.vivaldi.net",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop3.vivaldi.net",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.vivaldi.net",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "username": "For the manual profile use the part before @vivaldi.net.",
+      "authentication": "Follow Vivaldi’s OAuth or app-password instructions for the selected connection.",
+      "notes": [
+        "Vivaldi Mail can also manage accounts from other companies. These settings apply to an actual @vivaldi.net mailbox. Use your own provider’s settings for other addresses in the Vivaldi app.",
+        "Vivaldi recommends OAuth when two-factor authentication is off. If you use two-factor authentication, create an app-specific password for the client. The manual profile uses the part of your address before @ as its username."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://autoconfig.vivaldi.net/mail/config-v1.1.xml",
+        "https://help.vivaldi.com/services/webmail/setting-up-vivaldi-mail-in-a-mail-client/"
+      ],
+      "guide": "https://emails.help/vivaldi-mail/server-settings",
+      "verified": "2026-12-12"
+    },
+    {
+      "slug": "web-de",
+      "name": "WEB.DE",
+      "domains": [
+        "web.de"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.web.de",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.web.de",
+          "port": 587,
+          "security": "starttls",
+          "security_documented": true,
+          "alternative": {
+            "port": 465,
+            "security": "ssl"
+          }
+        }
+      },
+      "username": "Your full email address",
+      "authentication": "Use your WEB.DE password; with two-factor authentication enabled, POP3 and IMAP programs require an application-specific password.",
+      "notes": [
+        "POP3 or IMAP has to be switched on in your WEB.DE settings before you can use them."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://hilfe.web.de/pop-imap/imap/imap-serverdaten.html",
+        "https://web.de/email/sicherheit/zwei-faktor-authentifizierung/"
+      ],
+      "guide": null,
+      "verified": "2026-12-13"
+    },
+    {
+      "slug": "windstream",
+      "name": "Windstream (Kinetic) Email",
+      "domains": [
+        "windstream.net"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.windstream.net",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.windstream.net",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true,
+          "alternative": {
+            "port": 587,
+            "security": null
+          }
+        }
+      },
+      "username": "Your full email address",
+      "authentication": "Use your windstream.net email password.",
+      "notes": [
+        "Windstream recommends IMAP. If one device uses IMAP, set every device to IMAP to avoid “POP lock”.",
+        "Accounts with no Webmail, POP or IMAP activity for 180 days become inactive."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://www.gokinetic.com/support/my-account/email-101/what-server-settings-do-i-use-for-windstream-email",
+        "https://www.gokinetic.com/support/my-account/email-101/how-do-i-recover-or-reset-my-email-password",
+        "https://www.gokinetic.com/support/my-account/setting-up-my-email/how-do-i-set-up-my-windstream-email-on-my-android"
+      ],
+      "guide": "https://emails.help/windstream-email/server-settings",
+      "verified": "2026-10-29"
+    },
+    {
+      "slug": "xfinity",
+      "name": "Xfinity Email (Comcast)",
+      "domains": [
+        "comcast.net"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.comcast.net",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        },
+        "pop3": {
+          "host": "pop3.comcast.net",
+          "port": 995,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.comcast.net",
+          "port": 587,
+          "security": "starttls",
+          "security_documented": true,
+          "alternative": {
+            "port": 465,
+            "security": "ssl"
+          }
+        }
+      },
+      "username": "Your full Comcast.net email address",
+      "authentication": "Your Xfinity ID password. Turn on third-party access first: Xfinity Email › Settings › Security › Third Party Access Security.",
+      "notes": [
+        "Port 25 isn’t supported for sending, and POP port 110 no longer works.",
+        "Xfinity recommends IMAP, so mail and folders stay in sync across devices."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://www.xfinity.com/support/articles/email-client-programs-with-xfinity-email",
+        "https://www.xfinity.com/support/articles/third-party-email-access"
+      ],
+      "guide": "https://emails.help/xfinity-email/server-settings",
+      "verified": "2026-10-29"
+    },
+    {
+      "slug": "yahoo",
+      "name": "Yahoo Mail",
+      "domains": [
+        "yahoo.com"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.mail.yahoo.com",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.mail.yahoo.com",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true,
+          "alternative": {
+            "port": 587,
+            "security": null
+          }
+        }
+      },
+      "username": "Your full email address",
+      "authentication": "Yahoo asks you to generate an app password for third-party email apps.",
+      "notes": [],
+      "undocumented": [],
+      "sources": [
+        "https://help.yahoo.com/kb/SLN4075.html"
+      ],
+      "guide": "https://emails.help/yahoo-mail/server-settings",
+      "verified": "2026-10-23"
+    },
+    {
+      "slug": "yandex",
+      "name": "Yandex Mail",
+      "domains": [
+        "yandex.com"
+      ],
+      "mx_patterns": [],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.yandex.com",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.yandex.com",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true,
+          "alternative": {
+            "port": 587,
+            "security": null
+          }
+        }
+      },
+      "username": "The part of your address before the @",
+      "authentication": "An app password (type “Mail”) created in your Yandex ID. It’s shown only once.",
+      "notes": [
+        "Turn on mail-client access first: Mail settings › Email clients › “From the imap.yandex.com server via IMAP”, plus “App passwords and OAuth tokens”.",
+        "Yandex no longer updates POP3 support and doesn’t guarantee it works."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://www.yandex.com/support/mail/mail-clients/others.html"
+      ],
+      "guide": "https://emails.help/yandex-mail/server-settings",
+      "verified": "2026-10-23"
+    },
+    {
+      "slug": "zoho",
+      "name": "Zoho Mail",
+      "domains": [
+        "zoho.com",
+        "zohomail.com"
+      ],
+      "mx_patterns": [
+        "zoho.com"
+      ],
+      "client_access": true,
+      "incoming": {
+        "imap": {
+          "host": "imap.zoho.com",
+          "port": 993,
+          "security": "ssl",
+          "security_documented": true
+        }
+      },
+      "outgoing": {
+        "smtp": {
+          "host": "smtp.zoho.com",
+          "port": 465,
+          "security": "ssl",
+          "security_documented": true,
+          "alternative": {
+            "port": 587,
+            "security": "starttls"
+          }
+        }
+      },
+      "username": "Your Zoho username or full Zoho Mail address",
+      "authentication": "Use your Zoho account password, or an application-specific password if two-factor authentication is enabled.",
+      "notes": [
+        "Turn on IMAP Access first: Settings › Mail Accounts › your address › IMAP.",
+        "Paid organisation accounts (you@yourdomain.com) use imappro.zoho.com and smtppro.zoho.com instead.",
+        "Your account’s Server Configuration Details shows the exact servers for your data centre — use those if they differ.",
+        "IMAP isn’t available to newly signed-up free-plan users.",
+        "The complete Zoho Mail address is accepted as a username; generated configurations use the full address."
+      ],
+      "undocumented": [],
+      "sources": [
+        "https://www.zoho.com/mail/help/imap-access.html"
+      ],
+      "guide": "https://emails.help/zoho-mail/server-settings",
+      "verified": "2026-10-23"
+    }
+  ]
+}
