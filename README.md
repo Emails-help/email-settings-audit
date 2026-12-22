@@ -57,6 +57,8 @@ Check those by hand before you report anything. Template values such as
 
 ## Compare a preset file with the bundled dataset
 
+Compare mode is available from this checkout.
+
 ```bash
 emails-help-audit providers.json --compare
 emails-help-audit domains.json --compare --domain-keys
@@ -69,7 +71,9 @@ compare mode. The GitHub Action does not use compare mode.
 
 Match by an exact domain in a row's `domain` or `domains`. Arrays and a
 `providers` envelope are supported. For a map whose keys represent domains,
-pass `--domain-keys`. Defaulting to explicit domains prevents a service label
+pass `--domain-keys`. This also follows aliases within the same map, keeping
+the alias domain as the identity. Missing targets and cycles are skipped.
+Defaulting to explicit domains prevents a service label
 that looks like a domain from being used as identity. Provider names, display
 aliases, MX patterns and server hostnames do not establish identity. Domains
 with multiple dataset matches are skipped. For host fields without an explicit
@@ -83,9 +87,10 @@ from an unencrypted connection. Placeholder hosts, undocumented values and
 services without client access are skipped. Documented alternatives are
 compared as host, port and encryption combinations.
 
-The report lists domains matched, endpoints compared and any differences with
-both values, provider source links and verification date. Zero matches gives
-no evidence about the presets. A legacy hostname or another valid port may
+The report lists domains matched, endpoints compared, skipped aliases, and
+encryption labels on compared endpoints that the CLI could not interpret.
+Differences include both values, provider source links and verification date.
+When nothing was compared, the report shows a notice with the relevant flags. A legacy hostname or another valid port may
 still work. Check the provider's own documentation before treating a
 difference as an error.
 

@@ -80,7 +80,11 @@ async function main() {
         console.log('    Verified: ' + (row.verified ?? 'not recorded') + ' · Sources: ' + row.sources.join(', '));
       }
       console.log(report.matchedDomains + ' domains matched, ' + report.comparedEndpoints + ' endpoints compared, ' +
-        report.differences.length + ' differences. A difference is a review lead.');
+        report.differences.length + ' differences.');
+      console.log(report.unrecognizedEncryption + ' unrecognized encryption values, ' +
+        report.aliasesSkipped + ' skipped aliases.');
+      if (report.notice) console.log(report.notice);
+      else if (report.differences.length) console.log('A difference is a review lead.');
     }
     return;
   }

@@ -25,7 +25,7 @@ function pick(value, keys) {
 
 function encryption(value) {
   if (typeof value !== 'string' && value !== false) return null;
-  switch (String(value).trim().toLowerCase().replace(/\s+/g, ' ')) {
+  switch (String(value).trim().toLowerCase().replace(/\s*\/\s*/g, '/').replace(/\s+/g, ' ')) {
     case 'ssl':
     case 'ssl/tls':
     case 'implicit':
@@ -51,10 +51,13 @@ function endpoint(value) {
   const host = domain(rawHost);
   // Ignore a whole endpoint when it uses a placeholder or cannot name a host.
   if (!host) return null;
+  const rawEncryption = pick(value, securityKeys);
+  const normalized = encryption(rawEncryption);
   return {
     host,
     port: port(value.port),
-    encryption: encryption(pick(value, securityKeys)) ??
+    unrecognizedEncryption: rawEncryption !== undefined && normalized === null,
+    encryption: normalized ??
       (value.secure === true ? 'ssl' : value.requiretls === true ? 'starttls' : null),
   };
 }
@@ -83,9 +86,22 @@ function endpoints(record, defaultProtocol) {
   return result;
 }
 
+function aliasTarget(map, key) {
+  const seen = new Set();
+  while (typeof key === 'string' && Object.hasOwn(map, key) && !seen.has(key)) {
+    seen.add(key);
+    const row = map[key];
+    if (!object(row)) return null;
+    if (!Object.hasOwn(row, 'alias')) return row;
+    key = row.alias;
+  }
+  return null;
+}
+
 function compareInput(input, defaultProtocol, domainKeys) {
   const records = [];
-  function visit(value, keyedDomain = null) {
+  let aliasesSkipped = 0;
+  function visit(value, keyedDomain = null, aliasDomain = null) {
     if (Array.isArray(value)) {
       for (const row of value) visit(row, keyedDomain);
       return;
@@ -94,7 +110,8 @@ function compareInput(input, defaultProtocol, domainKeys) {
 
     const keys = canonicalKeys(value);
     const declared = [keys.domain, ...(Array.isArray(keys.domains) ? keys.domains : [])];
-    const domains = new Set(declared.map(domain).filter(Boolean));
+    // An alias inherits endpoint settings, never the target's domain identity.
+    const domains = new Set(aliasDomain ? [aliasDomain] : declared.map(domain).filter(Boolean));
     if (!domains.size && keyedDomain && keys.domain === undefined && keys.domains === undefined) domains.add(keyedDomain);
     if (domains.size) {
       for (const [protocol, server] of endpoints(value, defaultProtocol)) {
@@ -106,15 +123,17 @@ function compareInput(input, defaultProtocol, domainKeys) {
     if (Array.isArray(keys.providers) || object(keys.providers)) visit(keys.providers);
     for (const [key, row] of Object.entries(value)) {
       const name = domainKeys ? domain(key) : null;
-      // An object key counts as an identity only when it is itself a domain.
-      // Named maps such as Nodemailer's can supply explicit domains per entry.
-      if (name || (object(row) && (Object.hasOwn(row, 'domain') || Object.hasOwn(row, 'domains')))) {
+      if (object(row) && Object.hasOwn(row, 'alias')) {
+        const target = name && aliasTarget(value, key);
+        if (target) visit(target, null, name);
+        else aliasesSkipped++;
+      } else if (name || (object(row) && (Object.hasOwn(row, 'domain') || Object.hasOwn(row, 'domains')))) {
         visit(row, name);
       }
     }
   }
   visit(input);
-  return records;
+  return { records, aliasesSkipped };
 }
 
 function indexDomains(providers) {
@@ -160,7 +179,9 @@ export function compare(input, dataset, { defaultProtocol, domainKeys = false } 
   const seen = new Set();
   const differences = [];
   let comparedEndpoints = 0;
-  for (const row of compareInput(input, defaultProtocol, domainKeys)) {
+  let unrecognizedEncryption = 0;
+  const { records, aliasesSkipped } = compareInput(input, defaultProtocol, domainKeys);
+  for (const row of records) {
     const key = JSON.stringify(row);
     if (seen.has(key)) continue;
     seen.add(key);
@@ -174,6 +195,7 @@ export function compare(input, dataset, { defaultProtocol, domainKeys = false } 
     if (!result) continue;
     matched.add(row.domain);
     comparedEndpoints++;
+    if (row.server.unrecognizedEncryption) unrecognizedEncryption++;
     for (const field of result.changed) {
       differences.push({
         status: 'different',
@@ -186,5 +208,9 @@ export function compare(input, dataset, { defaultProtocol, domainKeys = false } 
       });
     }
   }
-  return { matchedDomains: matched.size, comparedEndpoints, differences };
+  const report = { matchedDomains: matched.size, comparedEndpoints, unrecognizedEncryption, aliasesSkipped, differences };
+  if (!comparedEndpoints) {
+    report.notice = 'Nothing was compared. Use --domain-keys for maps keyed by domain or --protocol imap|pop3|smtp for untyped host fields.';
+  }
+  return report;
 }

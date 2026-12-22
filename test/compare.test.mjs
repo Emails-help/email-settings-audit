@@ -20,7 +20,7 @@ const nodemailer = {
 
 test('matches Nodemailer records by declared domain and accepts Gmail’s alternate TLS settings', () => {
   const report = compare(nodemailer, dataset, { defaultProtocol: 'smtp' });
-  assert.deepEqual(report, { matchedDomains: 4, comparedEndpoints: 4, differences: [] });
+  assert.deepEqual(report, { matchedDomains: 4, comparedEndpoints: 4, unrecognizedEncryption: 0, aliasesSkipped: 0, differences: [] });
   assert.equal(compare(nodemailer, dataset).comparedEndpoints, 0);
 });
 
@@ -70,7 +70,7 @@ test('skips placeholders, missing values, undocumented encryption, and no-client
     'tuta.com': { imap: { host: 'imap.example.com', port: 993, security: 'ssl' } },
     'hotmail.com': { smtp: { host: 'smtp-mail.outlook.com', port: 587, secure: false } },
   }, dataset, { domainKeys: true });
-  assert.deepEqual(result, { matchedDomains: 2, comparedEndpoints: 2, differences: [] });
+  assert.deepEqual(result, { matchedDomains: 2, comparedEndpoints: 2, unrecognizedEncryption: 0, aliasesSkipped: 0, differences: [] });
 });
 
 test('CLI comparison stays offline and advisory, reports JSON and text, and exposes unmatched coverage', t => {
@@ -91,5 +91,39 @@ test('CLI comparison stays offline and advisory, reports JSON and text, and expo
   writeFileSync(path, JSON.stringify([{ name: 'Outlook.com', smtp_host: 'smtp-mail.outlook.com' }]));
   const unmatched = spawnSync(process.execPath, [cli, path, '--compare'], { encoding: 'utf8' });
   assert.equal(unmatched.status, 0, unmatched.stderr);
-  assert.match(unmatched.stdout, /0 domains matched, 0 endpoints compared, 0 differences/);
+  assert.match(unmatched.stdout, /Nothing was compared/);
+  assert.match(unmatched.stdout, /--domain-keys/);
+  assert.match(unmatched.stdout, /--protocol/);
+  const unmatchedJson = spawnSync(process.execPath, [cli, path, '--compare', '--json'], { encoding: 'utf8' });
+  assert.match(JSON.parse(unmatchedJson.stdout).notice, /Nothing was compared/);
+});
+
+test('compares spaced SSL / TLS labels and counts unsupported encryption labels', () => {
+  const input = {
+    'gmail.com': { smtp_host: 'smtp.gmail.com', smtp_port: 587, smtp_security: 'SSL / TLS' },
+    'fastmail.com': { imap_host: 'imap.fastmail.com', imap_port: 993, imap_security: 'Custom TLS' },
+  };
+  const report = compare(input, dataset, { domainKeys: true });
+  assert.equal(report.unrecognizedEncryption, 1);
+  assert.deepEqual(report.differences.map(x => [x.domain, x.field, x.theirs, x.ours]), [
+    ['gmail.com', 'smtp.encryption', 'ssl', 'starttls'],
+  ]);
+});
+
+test('follows only in-file domain aliases, preserves identity and skips cycles and missing targets', () => {
+  const input = { providers: {
+    'hotmail.com': { alias: 'live.com' },
+    'live.com': { alias: 'outlook.com' },
+    'outlook.com': {
+      domains: ['outlook.com'], smtp_host: 'smtp.example.com', smtp_port: 587, smtp_security: 'STARTTLS',
+    },
+    'gmail.com': { alias: 'googlemail.com' },
+    'googlemail.com': { alias: 'gmail.com' },
+    'fastmail.com': { alias: 'missing.example' },
+  } };
+  const report = compare(input, dataset, { domainKeys: true });
+  assert.equal(report.aliasesSkipped, 3);
+  assert.equal(report.comparedEndpoints, 3);
+  assert.deepEqual(report.differences.map(x => x.domain), ['hotmail.com', 'live.com', 'outlook.com']);
+  assert.equal(compare(input, dataset).aliasesSkipped, 5);
 });
