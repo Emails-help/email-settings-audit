@@ -101,5 +101,33 @@ test('annotation messages preserve colons and commas while properties escape the
 test('missing files preserve punctuation in the error message', t => {
   const r = run(t, valid, { INPUT_FILES: 'missing.json' });
   assert.equal(r.status, 2);
-  assert.match(r.log, /^::error::Input 1: expected a readable provider JSON file/m);
+  assert.match(r.log, /^::error::Input 1: expected a readable provider JSON or \.env file/m);
+});
+
+test('retired servers are a warning with the change ID, and can block', t => {
+  const data = { cox: { smtp_host: 'smtp.cox.net', smtp_port: 465, smtp_security: 'SSL/TLS' } };
+  const r = run(t, data);
+  assert.equal(r.status, 0);
+  assert.match(r.log, /::warning file=providers.json,title=retired-host::cox.smtp_host .*EMAIL-2025-0001 https:\/\/emails.help\/email-changes\/email-2025-0001/);
+  assert.match(r.summary(), /\[EMAIL-2025-0001\]\(https:/);
+  assert.equal(run(t, data, { 'INPUT_FAIL-ON': 'retired-host' }).status, 1);
+});
+
+test('reads .env files without printing values', t => {
+  const env = 'MAIL_HOST=smtp.example.com\nMAIL_PORT=465\nMAIL_ENCRYPTION=starttls\nMAIL_PASSWORD=SECRETVALUE\n';
+  const r = run(t, env, { INPUT_FILES: '.env.example' }, '.env.example');
+  assert.equal(r.status, 1);
+  assert.match(r.log, /::error file=.env.example,title=port-security::MAIL_HOST/);
+  assert.doesNotMatch(r.log + r.summary(), /SECRETVALUE|smtp\.example/);
+  assert.equal(run(t, 'APP_NAME=x\nMAIL_HOST=\n', { INPUT_FILES: '.env.example' }, '.env.example').status, 0);
+  assert.equal(run(t, env.replace('starttls', 'tls').replace('465', '587'), { INPUT_FILES: '.env.example' }, '.env.example').output(), 'entries=1\nfindings=0\nfailures=0\n');
+});
+
+test('compare is opt-in and names the documented value and source', t => {
+  const data = [{ domain: 'aol.com', smtp_host: 'smtp.aol.com', smtp_port: 587, smtp_security: 'STARTTLS' }];
+  assert.match(run(t, data).output(), /findings=0/);
+  const r = run(t, data, { INPUT_COMPARE: 'true' });
+  assert.equal(r.status, 0);
+  assert.match(r.log, /title=differs-from-docs::aol.com smtp.port .*Documented: 465\. https:\/\//);
+  assert.equal(run(t, data, { INPUT_COMPARE: 'maybe' }).status, 2);
 });
