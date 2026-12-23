@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { changeFindings } from '../src/changes.mjs';
 import { readFile } from 'node:fs/promises';
 import { extract } from '../src/extract.mjs';
 import { audit, makeResolver } from '../src/check.mjs';
@@ -99,6 +100,8 @@ async function main() {
     connect: o.connect,
     concurrency: o.concurrency,
   });
+
+  result.findings.push(...changeFindings(entries));
 
   if (o.json) {
     console.log(JSON.stringify(result.findings.map((f) => ({ kind: f.kind, path: f.entry.path, host: f.entry.host, port: f.entry.port, message: f.message })), null, 2));

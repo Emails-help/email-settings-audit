@@ -7,12 +7,13 @@ SMTP settings and it reports:
 - **port and encryption that disagree**: port 465 marked STARTTLS, port 993 marked STARTTLS, port 587 marked implicit TLS
 - **secure ports listed with no encryption**
 - **blank hosts**: an IMAP host left empty while the SMTP host is set
+- **retired servers**: the provider moved or closed this server, with the ID of the change, such as [EMAIL-2025-0001](https://emails.help/email-changes/email-2025-0001)
 - with `--connect`: certificates that do not match the host, and hosts that do not answer
 
 No dependencies. Node 18 or newer.
 
 ```bash
-npx --yes --package=git+https://github.com/Emails-help/email-settings-audit.git#v1.1.0 emails-help-audit providers.json
+npx --yes --package=git+https://github.com/Emails-help/email-settings-audit.git#v1.2.0 emails-help-audit providers.json
 ```
 
 ```
@@ -60,14 +61,14 @@ Check those by hand before you report anything. Template values such as
 Run comparison without installing the CLI globally:
 
 ```bash
-npx --yes --package=git+https://github.com/Emails-help/email-settings-audit.git#v1.1.0 emails-help-audit providers.json --compare
+npx --yes --package=git+https://github.com/Emails-help/email-settings-audit.git#v1.2.0 emails-help-audit providers.json --compare
 emails-help-audit domains.json --compare --domain-keys
 emails-help-audit nodemailer-services.json --compare --protocol smtp --json
 ```
 
 Comparison is offline and opt-in. Every difference is advisory and exits 0,
 including when `--fail-on` is set. The usual DNS and TLS checks run only outside
-compare mode. The GitHub Action does not use compare mode.
+compare mode. In the GitHub Action, set `compare: true`.
 
 Match by an exact domain in a row's `domain` or `domains`. Arrays and a
 `providers` envelope are supported. For a map whose keys represent domains,
@@ -103,7 +104,7 @@ provider sources. The CLI does not fetch new data while comparing.
 
 ## GitHub Action
 
-Run this check on pull requests that change JSON email settings. It needs no npm install,
+Run this check on pull requests that change email settings in JSON or `.env` files. It needs no npm install,
 API key or write permissions. The Action uses Node 24 on the runner. It runs offline
 by default and never connects to a mail server.
 
@@ -142,23 +143,41 @@ establish that the provider accepts the settings.
 
 | Input | Default | Behavior |
 | --- | --- | --- |
-| `files` | `providers.json` | Up to 50 explicit workspace-relative paths, one per line, 5 MiB each. No globs. |
+| `files` | `providers.json` | Up to 50 explicit workspace-relative paths, one per line, 5 MiB each. No globs. JSON files, or `.env` files such as `.env.example`. |
+| `compare` | `false` | Set to `true` to compare JSON files that name a domain with the bundled dataset of documented settings. Reported as `differs-from-docs`. |
 | `dns` | `false` | Set to `true` only for public data. This sends hostnames to 1.1.1.1 and, for negative answers, 8.8.8.8. Only matching NXDOMAIN results count as dead. |
 | `fail-on` | `dead-host,port-security,no-encryption,invalid-port,retired-auth` | Replace with a comma-separated list or `none` for warnings only. |
 
-Other selectable warnings are `invalid-host`, `empty-host`, `unverified-host` and
-`check-587`. The Action treats SSL/TLS wording on 587 as advisory because it can
+Other selectable warnings are `retired-host`, `differs-from-docs`, `invalid-host`,
+`empty-host`, `unverified-host` and `check-587`. To stop a build when a file still
+names a server that a provider retired, add `retired-host` to `fail-on`. The Action treats SSL/TLS wording on 587 as advisory because it can
 mean STARTTLS. The CLI keeps its existing 587 behavior. The `retired-auth` check
 matches an explicit “less secure apps” value (including hyphens or underscores)
 in an auth, authentication or auth_method field for smtp.gmail.com, imap.gmail.com
 or pop.gmail.com. Use the same protocol prefix as the host, e.g. `smtp_auth`.
 A password label alone cannot distinguish an app password. The Action does not
-scan prose, environment files or provider documentation.
+scan prose or provider documentation.
+
+### Retired servers and change IDs
+
+The Action knows the servers that providers have retired. The list is bundled and
+comes from [Email change IDs](https://emails.help/email-changes), where each entry
+links to the provider's own page. A finding names the ID, so the reason is one
+click away. An old name can keep working for a while after a move, which is why
+this is a warning unless you add `retired-host` to `fail-on`.
+
+### `.env` files
+
+In a `.env` file the Action reads only host, port and encryption variables whose
+name contains `MAIL`, `EMAIL`, `SMTP`, `IMAP` or `POP`, such as `MAIL_HOST` or
+`EMAIL_USE_TLS`. All other lines are ignored and no value is printed. Point it at
+templates such as `.env.example`; a real `.env` file should not be in a repository.
+On port 587 or 25, `tls` is read as STARTTLS, as Laravel and similar tools mean it.
 
 The job summary groups findings by type. Up to 50 annotations show the file
 and JSON key path. Keep secrets out of file names and keys. Step outputs
 `entries`, `findings` and `failures` are counts. Invalid input, unreadable files
-and files with no recognized host entries always fail, including advisory mode.
+and JSON files with no recognized host entries always fail, including advisory mode.
 Use a dedicated provider list because generic keys like `host` also match.
 For untrusted contributions use the `pull_request` event with read-only
 permissions, no secrets and DNS disabled.
@@ -166,7 +185,7 @@ permissions, no secrets and DNS disabled.
 ## CLI in CI
 
 ```yaml
-- run: npx --yes --package=git+https://github.com/Emails-help/email-settings-audit.git#v1.1.0 emails-help-audit src/provider-settings.json
+- run: npx --yes --package=git+https://github.com/Emails-help/email-settings-audit.git#v1.2.0 emails-help-audit src/provider-settings.json
 ```
 
 The step fails only on the kinds in `--fail-on`, so an unreachable host does
