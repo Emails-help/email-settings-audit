@@ -1,0 +1,37 @@
+name: Move the major tag
+# Points v1 at the newest v1.x.y release, so that "@v1" gets it.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, such as v1.2.0
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: move-major-tag
+jobs:
+  move:
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Move the tag
+        env:
+          TAG: ${{ inputs.tag || github.event.release.tag_name }}
+        shell: bash
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Not a release tag: $TAG"; exit 1; }
+          git rev-parse --verify --quiet "refs/tags/$TAG^{commit}" >/dev/null || { echo "::error::No such tag: $TAG"; exit 1; }
+          major="${TAG%%.*}"
+          newest="$(git tag --list "$major.*.*" --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -1)"
+          if [ "$TAG" != "$newest" ]; then
+            echo "$newest is newer than $TAG, so $major stays where it is."
+            exit 0
+          fi
+          git push --force origin "refs/tags/$TAG^{commit}:refs/tags/$major"
+          echo "$major now points to $TAG." >> "$GITHUB_STEP_SUMMARY"
